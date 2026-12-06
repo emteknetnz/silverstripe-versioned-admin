@@ -6,9 +6,9 @@ use SilverStripe\Admin\Api\ApiContext;
 use SilverStripe\Admin\Api\ApiException;
 use SilverStripe\Admin\Api\RecordResolver;
 use SilverStripe\Admin\Api\ServedSchemaFactory;
+use SilverStripe\Admin\Api\SubResourceItemHandler;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Control\RequestHandler;
-use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormField;
 use SilverStripe\ORM\DataObject;
@@ -19,24 +19,28 @@ use SilverStripe\VersionedAdmin\Forms\DiffTransformation;
 /**
  * Serves one version of a record as a read-only form, or as a diff against another version.
  */
-class VersionReader
+class VersionReader implements SubResourceItemHandler
 {
-    use Injectable;
+    public function appliesTo(DataObject $record): bool
+    {
+        return $record->hasExtension(Versioned::class);
+    }
 
     /**
      * @return array{schema: array, state: array}
      */
-    public function read(HTTPRequest $request, ApiContext $context, RequestHandler $controller): array
-    {
+    public function readSubResource(
+        HTTPRequest $request,
+        ApiContext $context,
+        string $item,
+        RequestHandler $controller
+    ): array {
         $record = $context->getRecord();
-        if (!$record->hasExtension(Versioned::class)) {
-            throw RecordResolver::singleton()->createNotFound();
-        }
         // Old drafts show content that a reader never saw
         if (!$context->canEdit()) {
             throw new ApiException(403, 'forbidden', 'You cannot read the versions of this record.');
         }
-        $versionNumber = (string) $request->latestParam('Version');
+        $versionNumber = $item;
         $to = $this->findVersion($record, $versionNumber);
         $compareTo = $request->getVar('compareTo');
         $from = $compareTo === null ? null : $this->findVersion($record, (string) $compareTo);

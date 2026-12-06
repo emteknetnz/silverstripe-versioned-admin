@@ -1,0 +1,7 @@
+---
+Name: versioned-admin-rest-admin
+---
+SilverStripe\Admin\Api\ApiController:
+  sub_resources:
+    - name: versions
+      item: SilverStripe\VersionedAdmin\Api\VersionReader
