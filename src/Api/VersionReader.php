@@ -57,7 +57,7 @@ class VersionReader implements SubResourceItemHandler
         $form->disableSecurityToken();
         $link = $context->getEntry()->getRecordLink($record) . '/versions/' . $versionNumber;
         $form->setFormAction($link);
-        return ServedSchemaFactory::singleton()->createSchema($form, 'schema,state', $link);
+        return ServedSchemaFactory::singleton()->createSchema($form, $link);
     }
 
     private function findVersion(DataObject $record, string $version): DataObject
