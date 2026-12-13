@@ -65,13 +65,16 @@ const HistoryViewer = ({
     if (!recordId) {
       return;
     }
-    const sectionConfig = Config.getSection('SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController');
+    const sectionConfig = Config.getSection(
+      'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController',
+    );
     const endpoint = sectionConfig.endpoints.read;
     const dataClass = recordClass;
     const url = `${endpoint}?dataClass=${dataClass}&id=${recordId}&page=${page}`;
-    backend.get(url)
-      .then(response => response.json())
-      .then(responseJson => {
+    backend
+      .get(url)
+      .then((response) => response.json())
+      .then((responseJson) => {
         setVersions(responseJson.versions);
         setTotalCount(responseJson.pageInfo.totalCount);
       })
@@ -110,15 +113,10 @@ const HistoryViewer = ({
    */
   const getContainerClasses = () =>
     // GridFieldDetailForm provides its own padding, so apply a class to counteract this.
-    classNames(
-      'history-viewer',
-      'fill-height',
-      'panel--scrollable',
-      {
-        'history-viewer__compare-mode': compare,
-        'history-viewer--no-margins': isInGridField && !isListView(),
-      }
-    );
+    classNames('history-viewer', 'fill-height', 'panel--scrollable', {
+      'history-viewer__compare-mode': compare,
+      'history-viewer--no-margins': isInGridField && !isListView(),
+    });
 
   /**
    * Get the latest version from the list available (if there is one)
@@ -131,8 +129,9 @@ const HistoryViewer = ({
       return currentVersion;
     }
     // Look for one in the list of available versions
-    const latestDraftVersion = versions
-      .filter(version => version.latestDraftVersion === true);
+    const latestDraftVersion = versions.filter(
+      (version) => version.latestDraftVersion === true,
+    );
     if (latestDraftVersion.length) {
       return latestDraftVersion[0];
     }
@@ -193,25 +192,33 @@ const HistoryViewer = ({
       ':from': versionFrom.version || 0,
       ':to': versionTo.version || 0,
     };
-    const schemaSearch = compare ? /:id|:class|:from|:to/g : /:id|:class|:version/g;
-    const schemaReplacements = compare ? schemaCompareReplacements : schemaVersionReplacements;
+    const schemaSearch = compare
+      ? /:id|:class|:from|:to/g
+      : /:id|:class|:version/g;
+    const schemaReplacements = compare
+      ? schemaCompareReplacements
+      : schemaVersionReplacements;
 
     const version = compare ? versionFrom : currentVersion;
     const latestVersion = getLatestVersion();
 
     const props = {
       // comparison shows two versions as one, so by nature cannot be a single 'latest' version.
-      isLatestVersion: !compare && latestVersion && latestVersion.version === version.version,
+      isLatestVersion:
+        !compare && latestVersion && latestVersion.version === version.version,
       isPreviewable,
       isRevertable,
       recordId,
-      schemaUrl: schemaUrl.replace(schemaSearch, (match) => schemaReplacements[match]),
+      schemaUrl: schemaUrl.replace(
+        schemaSearch,
+        (match) => schemaReplacements[match],
+      ),
       version,
       compare,
       compareModeAvailable: compareModeAvailable(),
       previewState,
       recordClass,
-      onAfterRevert: handleAfterRevert
+      onAfterRevert: handleAfterRevert,
     };
     return (
       <ResizeAware
@@ -238,12 +245,9 @@ const HistoryViewer = ({
       currentPage: page,
       onChangePage: handleSetPage,
       title: i18n.inject(
-        i18n._t(
-          'HistoryViewer.NAME_HISTORY',
-          '{name} history'
-        ),
-        { name: recordClassSingularName }
-      )
+        i18n._t('HistoryViewer.NAME_HISTORY', '{name} history'),
+        { name: recordClassSingularName },
+      ),
     };
     return <Paginator {...paginatorProps} />;
   };
@@ -284,7 +288,11 @@ const HistoryViewer = ({
       <div className={getContainerClasses()}>
         <CompareWarningComponent />
 
-        <div className={isInGridField ? '' : 'panel panel--padded panel--scrollable'}>
+        <div
+          className={
+            isInGridField ? '' : 'panel panel--padded panel--scrollable'
+          }
+        >
           {renderComparisonSelectionList()}
           <ListComponent
             versions={versions}
@@ -292,9 +300,7 @@ const HistoryViewer = ({
             compareModeAvailable={compareModeAvailable()}
           />
 
-          <div className="history-viewer__pagination">
-            {renderPagination()}
-          </div>
+          <div className="history-viewer__pagination">{renderPagination()}</div>
         </div>
       </div>
     );
@@ -339,7 +345,9 @@ const HistoryViewer = ({
    */
   useEffect(() => {
     if (graphQLErrors.length) {
-      toastActions.error(i18n._t('Admin.UNKNOWN_ERROR', 'An unknown error has occurred.'));
+      toastActions.error(
+        i18n._t('Admin.UNKNOWN_ERROR', 'An unknown error has occurred.'),
+      );
     }
   }, [graphQLErrors.length]);
 
@@ -399,11 +407,8 @@ HistoryViewer.propTypes = {
 };
 
 function mapStateToProps(state) {
-  const {
-    currentPage,
-    currentVersion,
-    compare,
-  } = state.versionedAdmin.historyViewer;
+  const { currentPage, currentVersion, compare } =
+    state.versionedAdmin.historyViewer;
 
   const { activeState } = state.viewMode;
 
@@ -441,12 +446,16 @@ export default compose(
   connect(mapStateToProps, mapDispatchToProps),
   historyViewerConfig,
   inject(
-    ['HistoryViewerVersionList', 'HistoryViewerVersionDetail', 'HistoryViewerCompareWarning'],
+    [
+      'HistoryViewerVersionList',
+      'HistoryViewerVersionDetail',
+      'HistoryViewerCompareWarning',
+    ],
     (ListComponent, VersionDetailComponent, CompareWarningComponent) => ({
       ListComponent,
       VersionDetailComponent,
       CompareWarningComponent,
     }),
-    ({ contextKey }) => `VersionedAdmin.HistoryViewer.${contextKey}`
-  )
+    ({ contextKey }) => `VersionedAdmin.HistoryViewer.${contextKey}`,
+  ),
 )(HistoryViewer);

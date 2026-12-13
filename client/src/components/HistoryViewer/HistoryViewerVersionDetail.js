@@ -29,7 +29,8 @@ const HistoryViewerVersionDetail = ({
    * Return whether or not we should be comparing two versions
    * @returns {boolean}
    */
-  const isCompareMode = () => compare && compare.versionFrom && compare.versionTo;
+  const isCompareMode = () =>
+    compare && compare.versionFrom && compare.versionTo;
 
   /**
    * Return whether or not we should be displaying the preview component
@@ -44,8 +45,9 @@ const HistoryViewerVersionDetail = ({
    * @param {boolean} add
    */
   const toggleToolbarClass = (add = true) => {
-    const selector = document
-      .querySelector('.CMSPageHistoryViewerController div:not(.cms-content-tools) .cms-content-header');
+    const selector = document.querySelector(
+      '.CMSPageHistoryViewerController div:not(.cms-content-tools) .cms-content-header',
+    );
     const className = 'history-viewer__toolbar--condensed';
     if (selector && isPreviewableCheck()) {
       if (add) {
@@ -77,11 +79,7 @@ const HistoryViewerVersionDetail = ({
    * @returns {Preview|null}
    */
   const renderPreview = () => {
-    const {
-      absoluteLink,
-      lastEdited,
-      version: versionNumber,
-    } = version;
+    const { absoluteLink, lastEdited, version: versionNumber } = version;
 
     // Don't render the preview if the view mode is "edit"
     if (!isPreviewableCheck() || previewState === 'edit') {
@@ -233,12 +231,23 @@ const MemoizedHistoryViewerVersionDetail = memo(HistoryViewerVersionDetail);
 export { MemoizedHistoryViewerVersionDetail as Component };
 
 export default inject(
-  ['HistoryViewerVersionList', 'HistoryViewerToolbar', 'Preview', 'HistoryViewerCompareWarning'],
-  (ListComponent, ToolbarComponent, PreviewComponent, CompareWarningComponent) => ({
+  [
+    'HistoryViewerVersionList',
+    'HistoryViewerToolbar',
+    'Preview',
+    'HistoryViewerCompareWarning',
+  ],
+  (
+    ListComponent,
+    ToolbarComponent,
+    PreviewComponent,
+    CompareWarningComponent,
+  ) => ({
     ListComponent,
     ToolbarComponent,
     PreviewComponent,
     CompareWarningComponent,
   }),
-  ({ version }, context) => `${context}.HistoryViewerVersionDetail.${version.Version}`
+  ({ version }, context) =>
+    `${context}.HistoryViewerVersionDetail.${version.Version}`,
 )(MemoizedHistoryViewerVersionDetail);

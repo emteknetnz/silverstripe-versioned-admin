@@ -11,9 +11,14 @@ const originalError = console.error;
 beforeAll(() => {
   // Suppress prop type warnings in tests
   jest.spyOn(console, 'error').mockImplementation((...args) => {
-    const fullMessage = args.map(arg => (typeof arg === 'string' ? arg : (arg?.toString?.() || ''))).join(' ');
+    const fullMessage = args
+      .map((arg) => (typeof arg === 'string' ? arg : arg?.toString?.() || ''))
+      .join(' ');
     // Only suppress if message contains "Invalid prop" OR "Failed prop type"
-    if (fullMessage.includes('Invalid prop') || fullMessage.includes('Failed prop type')) {
+    if (
+      fullMessage.includes('Invalid prop') ||
+      fullMessage.includes('Failed prop type')
+    ) {
       return;
     }
     originalError(...args);
@@ -24,10 +29,11 @@ let resolveBackend;
 let rejectBackend;
 
 jest.mock('lib/Backend', () => ({
-  get: () => new Promise((resolve, reject) => {
-    resolveBackend = resolve;
-    rejectBackend = reject;
-  })
+  get: () =>
+    new Promise((resolve, reject) => {
+      resolveBackend = resolve;
+      rejectBackend = reject;
+    }),
 }));
 
 function makeEndpointJson() {
@@ -38,35 +44,36 @@ function makeEndpointJson() {
           version: 14,
           author: {
             firstName: 'Michelle',
-            surname: 'Masters'
+            surname: 'Masters',
           },
           publisher: null,
           published: false,
           latestDraftVersion: false,
           liveVersion: false,
-          lastEdited: '2018-03-08 11:57:58'
+          lastEdited: '2018-03-08 11:57:58',
         },
         {
           version: 13,
           author: {
             firstName: 'Scott',
-            surname: 'Stockman'
+            surname: 'Stockman',
           },
           publisher: null,
           published: false,
           latestDraftVersion: true,
           liveVersion: false,
-          lastEdited: '2018-03-08 11:57:56'
+          lastEdited: '2018-03-08 11:57:56',
         },
       ],
       pageInfo: {
-        totalCount: 2
-      }
+        totalCount: 2,
+      },
     }),
   };
 }
 
-const sectionConfigKey = 'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
+const sectionConfigKey =
+  'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
 window.ss.config = {
   SecurityID: 1234567890,
   sections: [
@@ -75,7 +82,7 @@ window.ss.config = {
       endpoints: {
         read: 'test/endpoint/read',
         revert: 'test/endpoint/revert',
-      }
+      },
     },
   ],
 };
@@ -89,13 +96,14 @@ beforeEach(() => {
 function createJsonError(message) {
   return {
     response: {
-      json: () => Promise.resolve({
-        errors: [
-          {
-            value: message
-          }
-        ],
-      }),
+      json: () =>
+        Promise.resolve({
+          errors: [
+            {
+              value: message,
+            },
+          ],
+        }),
     },
   };
 }
@@ -104,10 +112,20 @@ function makeProps(obj = {}) {
   return {
     ListComponent: ({ versions }) => (
       <div data-testid="test-list">
-        {versions.map((version) => <div data-testid="test-version" data-id={version.version} key={version.version}/>)}
+        {versions.map((version) => (
+          <div
+            data-testid="test-version"
+            data-id={version.version}
+            key={version.version}
+          />
+        ))}
       </div>
     ),
-    VersionDetailComponent: ({ isLatestVersion, version, compareModeAvailable }) => (
+    VersionDetailComponent: ({
+      isLatestVersion,
+      version,
+      compareModeAvailable,
+    }) => (
       <div
         data-testid="test-version-detail"
         data-islatestversion={isLatestVersion}
@@ -115,7 +133,7 @@ function makeProps(obj = {}) {
         data-comparemodeavailable={compareModeAvailable}
       />
     ),
-    CompareWarningComponent: () => <div data-testid="test-compare-warning"/>,
+    CompareWarningComponent: () => <div data-testid="test-compare-warning" />,
     onSelect: () => null,
     onSetPage: () => null,
     onResize: () => null,
@@ -130,14 +148,12 @@ function makeProps(obj = {}) {
         },
       },
     },
-    ...obj
+    ...obj,
   };
 }
 
 test('HistoryViewer returns the node element from each version edge', async () => {
-  render(
-    <HistoryViewer {...makeProps()}/>
-  );
+  render(<HistoryViewer {...makeProps()} />);
   resolveBackend(makeEndpointJson());
   const versions = await screen.findAllByTestId('test-version');
   expect(versions[0].getAttribute('data-id')).toEqual('14');
@@ -146,72 +162,79 @@ test('HistoryViewer returns the node element from each version edge', async () =
 
 test('HistoryViewer knows which version is the latestDraftVersion', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      }
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const el = await screen.findByTestId('test-version-detail');
   // Sleep 0 milliseconds to ensure the component has re-rendered after state change
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(el.getAttribute('data-islatestversion')).toEqual('false');
 });
 
 test('HistoryViewer knows which versions are not the the latestDraftVersion', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 13
-      }
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 13,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const el = await screen.findByTestId('test-version-detail');
   // Sleep 0 milliseconds to ensure the component has re-rendered after state change
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(el.getAttribute('data-islatestversion')).toEqual('true');
 });
 
 test('HistoryViewer gives priority to the currentVersion', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 123,
-        latestDraftVersion: true
-      }
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 123,
+          latestDraftVersion: true,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const version = await screen.findByTestId('test-version-detail');
   // Sleep 0 milliseconds to ensure the component has re-rendered after state change
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(version.getAttribute('data-version')).toEqual('123');
 });
 
 test('HistoryViewer shows a loading state while loading results', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      loading: true
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        loading: true,
+      })}
+    />,
   );
-  expect(container.querySelectorAll('.cms-content-loading-spinner')).toHaveLength(1);
+  expect(
+    container.querySelectorAll('.cms-content-loading-spinner'),
+  ).toHaveLength(1);
 });
 
 test('HistoryViewer should handle next button being clicked', async () => {
   const onSetPage = jest.fn();
   render(
-    <HistoryViewer {...makeProps({
-      onSetPage,
-      limit: 1,
-      page: 2
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        onSetPage,
+        limit: 1,
+        page: 2,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const button = await screen.findByText('Previous');
@@ -222,10 +245,11 @@ test('HistoryViewer should handle next button being clicked', async () => {
 test('HistoryViewer onSelect() called when components unmounts', async () => {
   const onSelect = jest.fn();
   const container = render(
-    <HistoryViewer {...makeProps({
-      onSelect
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        onSelect,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   container.unmount();
@@ -236,46 +260,51 @@ test('HistoryViewer isListView() returns there is a currentVersion and compare m
   // the only way that isListView() is used is as part of the logic to determine if the css class
   // history-viewer--no-margins is added
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      },
-      compare: false,
-      isInGridField: true
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+        compare: false,
+        isInGridField: true,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-version-detail');
   // Sleep 0 milliseconds to ensure the component has re-rendered after state change
-  await new Promise(resolve => setTimeout(resolve, 0));
-  expect(container.querySelectorAll('.history-viewer')[0].classList).toContain('history-viewer--no-margins');
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(container.querySelectorAll('.history-viewer')[0].classList).toContain(
+    'history-viewer--no-margins',
+  );
 });
 
 test('HistoryViewer compoareModeAvailable() returns true when more than one version is present', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      }
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const el = await screen.findByTestId('test-version-detail');
   // Sleep 0 milliseconds to ensure the component has re-rendered after state change
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(el.getAttribute('data-comparemodeavailable')).toEqual('true');
 });
 
 test('HistoryViewer compareModeAvailable() returns false with only one version', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      },
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+      })}
+    />,
   );
   resolveBackend({
     json: () => ({
@@ -284,51 +313,45 @@ test('HistoryViewer compareModeAvailable() returns false with only one version',
           version: 14,
           author: {
             firstName: 'Michelle',
-            surname: 'Masters'
+            surname: 'Masters',
           },
           publisher: null,
           published: false,
           latestDraftVersion: false,
           liveVersion: false,
-          lastEdited: '2018-03-08 11:57:58'
+          lastEdited: '2018-03-08 11:57:58',
         },
       ],
       pageInfo: {
-        totalCount: 1
-      }
+        totalCount: 1,
+      },
     }),
   });
   const el = await screen.findByTestId('test-version-detail');
   // Sleep 0 milliseconds to ensure the component has re-rendered after state change
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(el.getAttribute('data-comparemodeavailable')).toEqual('false');
 });
 
 test('HistoryViewer reject known error', async () => {
-  render(
-    <HistoryViewer {...makeProps()}/>
-  );
+  render(<HistoryViewer {...makeProps()} />);
   rejectBackend(createJsonError('Cannot read versions'));
   // sleep for 0 seconds to get the next tick
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(lastToastErrorMessage).toBe('Cannot read versions');
 });
 
 test('HistoryViewer reject unknown error', async () => {
-  render(
-    <HistoryViewer {...makeProps()}/>
-  );
+  render(<HistoryViewer {...makeProps()} />);
   rejectBackend();
   // sleep for 0 seconds to get the next tick
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(lastToastErrorMessage).toBe('An unknown error has occurred.');
 });
 
 test('HistoryViewer displays no error when there are none', async () => {
   const error = jest.fn();
-  render(
-    <HistoryViewer {...makeProps({ toastActions: { error } })}/>
-  );
+  render(<HistoryViewer {...makeProps({ toastActions: { error } })} />);
   const el = await screen.queryByTestId('test-list');
   expect(el).not.toBeFalsy();
   expect(error.mock.calls.length).toBe(0);
@@ -337,7 +360,12 @@ test('HistoryViewer displays no error when there are none', async () => {
 test('HistoryViewer displays error when there is one on initial render', async () => {
   const error = jest.fn();
   render(
-    <HistoryViewer {...makeProps({ graphQLErrors: ['error 1', 'error 2'], toastActions: { error } })}/>
+    <HistoryViewer
+      {...makeProps({
+        graphQLErrors: ['error 1', 'error 2'],
+        toastActions: { error },
+      })}
+    />,
   );
   const el = await screen.queryByTestId('test-list');
   expect(el).toBeFalsy();
@@ -348,13 +376,13 @@ test('HistoryViewer displays error when there is one on initial render', async (
 test('HistoryViewer displays error when there is one in updated props', async () => {
   const error = jest.fn();
   const props = makeProps({ toastActions: { error } });
-  const { rerender, queryByTestId } = render(<HistoryViewer {...props}/>);
+  const { rerender, queryByTestId } = render(<HistoryViewer {...props} />);
   const el = await queryByTestId('test-list');
   expect(el).not.toBeFalsy();
   expect(error.mock.calls.length).toBe(0);
 
   props.graphQLErrors = ['error 1', 'error 2'];
-  rerender(<HistoryViewer {...props}/>);
+  rerender(<HistoryViewer {...props} />);
   const el2 = await queryByTestId('test-list');
   expect(el2).toBeFalsy();
   expect(error.mock.calls.length).toBe(1);
@@ -363,24 +391,27 @@ test('HistoryViewer displays error when there is one in updated props', async ()
 
 test('HistoryViewer does not render when recordId is missing', () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      recordId: null
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        recordId: null,
+      })}
+    />,
   );
   expect(container.firstChild).toBeNull();
 });
 
 test('HistoryViewer refreshes version data when page prop changes', async () => {
   const props = makeProps({ limit: 1, page: 1 });
-  const { rerender, queryByTestId } = render(<HistoryViewer {...props}/>);
+  const { rerender, queryByTestId } = render(<HistoryViewer {...props} />);
   resolveBackend(makeEndpointJson());
   await screen.findAllByTestId('test-version');
-  const initialVersions = queryByTestId('test-list').querySelectorAll('[data-testid="test-version"]');
+  const initialVersions = queryByTestId('test-list').querySelectorAll(
+    '[data-testid="test-version"]',
+  );
   expect(initialVersions).toHaveLength(2);
 
   props.page = 2;
-  rerender(<HistoryViewer {...props}/>);
+  rerender(<HistoryViewer {...props} />);
   resolveBackend(makeEndpointJson());
   await screen.findAllByTestId('test-version');
   // Should still show versions since refreshVersionData was called
@@ -390,58 +421,67 @@ test('HistoryViewer refreshes version data when page prop changes', async () => 
 test('HistoryViewer renders comparison selection list when versionFrom is set', async () => {
   const ListComponent = jest.fn(({ versions, extraClass }) => (
     <div data-testid="test-list" className={extraClass}>
-      {versions.map(v => <div key={v.version} data-testid="test-version" data-id={v.version}/>)}
+      {versions.map((v) => (
+        <div key={v.version} data-testid="test-version" data-id={v.version} />
+      ))}
     </div>
   ));
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      compare: {
-        versionFrom: {
-          version: 13,
-          author: {
-            firstName: 'Scott',
-            surname: 'Stockman'
+    <HistoryViewer
+      {...makeProps({
+        compare: {
+          versionFrom: {
+            version: 13,
+            author: {
+              firstName: 'Scott',
+              surname: 'Stockman',
+            },
+            publisher: null,
+            published: false,
+            latestDraftVersion: true,
+            liveVersion: false,
+            lastEdited: '2018-03-08 11:57:56',
           },
-          publisher: null,
-          published: false,
-          latestDraftVersion: true,
-          liveVersion: false,
-          lastEdited: '2018-03-08 11:57:56'
+          versionTo: false,
         },
-        versionTo: false
-      },
-      ListComponent
-    })}
-    />
+        ListComponent,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findAllByTestId('test-list');
-  const comparisonList = container.querySelector('.history-viewer__table--comparison-selected');
+  const comparisonList = container.querySelector(
+    '.history-viewer__table--comparison-selected',
+  );
   expect(comparisonList).not.toBeNull();
 });
 
 test('HistoryViewer does not render comparison selection list when versionFrom is not set', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      },
-      compare: false
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+        compare: false,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-version-detail');
-  const comparisonList = container.querySelector('.history-viewer__table--comparison-selected');
+  const comparisonList = container.querySelector(
+    '.history-viewer__table--comparison-selected',
+  );
   expect(comparisonList).toBeNull();
 });
 
 test('HistoryViewer renders pagination when versions exceed limit', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      limit: 1
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        limit: 1,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const select = await screen.findByRole('combobox');
@@ -450,10 +490,11 @@ test('HistoryViewer renders pagination when versions exceed limit', async () => 
 
 test('HistoryViewer does not render pagination when versions within limit', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      limit: 100
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        limit: 100,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const versionList = await screen.findByTestId('test-list');
@@ -462,10 +503,11 @@ test('HistoryViewer does not render pagination when versions within limit', asyn
 
 test('HistoryViewer renders version list view when no currentVersion set', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      currentVersion: false
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: false,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const listContainer = await screen.findByTestId('test-list');
@@ -475,12 +517,13 @@ test('HistoryViewer renders version list view when no currentVersion set', async
 
 test('HistoryViewer renders version detail view when currentVersion set', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      }
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const detail = await screen.findByTestId('test-version-detail');
@@ -489,52 +532,61 @@ test('HistoryViewer renders version detail view when currentVersion set', async 
 
 test('HistoryViewer applies compare mode class when compare is enabled', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      compare: {
-        versionFrom: {
-          version: 13
+    <HistoryViewer
+      {...makeProps({
+        compare: {
+          versionFrom: {
+            version: 13,
+          },
+          versionTo: {
+            version: 14,
+          },
         },
-        versionTo: {
-          version: 14
-        }
-      },
-      currentVersion: {
-        version: 13
-      }
-    })}
-    />
+        currentVersion: {
+          version: 13,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-version-detail');
   const historyViewer = container.querySelector('.history-viewer');
-  expect(historyViewer.classList.contains('history-viewer__compare-mode')).toBe(true);
+  expect(historyViewer.classList.contains('history-viewer__compare-mode')).toBe(
+    true,
+  );
 });
 
 test('HistoryViewer retrieves and uses correct schema URL replacements for version detail', async () => {
-  const VersionDetailComponent = jest.fn(({ schemaUrl }) => <div data-testid="version-detail" data-schema-url={schemaUrl} />);
+  const VersionDetailComponent = jest.fn(({ schemaUrl }) => (
+    <div data-testid="version-detail" data-schema-url={schemaUrl} />
+  ));
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      },
-      recordId: 123,
-      recordClass: 'TestClass',
-      schemaUrl: '/admin/schema/:class/:id/:version',
-      VersionDetailComponent
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+        recordId: 123,
+        recordClass: 'TestClass',
+        schemaUrl: '/admin/schema/:class/:id/:version',
+        VersionDetailComponent,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const detailComponent = await screen.findByTestId('version-detail');
-  expect(detailComponent.getAttribute('data-schema-url')).toBe('/admin/schema/TestClass/123/14');
+  expect(detailComponent.getAttribute('data-schema-url')).toBe(
+    '/admin/schema/TestClass/123/14',
+  );
 });
 
 test('HistoryViewer shows compare warning component in list view', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: false
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: false,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const compareWarning = await screen.findByTestId('test-compare-warning');
@@ -543,10 +595,11 @@ test('HistoryViewer shows compare warning component in list view', async () => {
 
 test('HistoryViewer renders panel padding when not in gridfield', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      isInGridField: false
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        isInGridField: false,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-list');
@@ -556,11 +609,12 @@ test('HistoryViewer renders panel padding when not in gridfield', async () => {
 
 test('HistoryViewer does not render panel padding when in gridfield and in list view', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      isInGridField: true,
-      currentVersion: false
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        isInGridField: true,
+        currentVersion: false,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-list');
@@ -570,36 +624,38 @@ test('HistoryViewer does not render panel padding when in gridfield and in list 
 
 test('HistoryViewer handles getLatestVersion when currentVersion is the latest draft', async () => {
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 123,
-        latestDraftVersion: true
-      }
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 123,
+          latestDraftVersion: true,
+        },
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const el = await screen.findByTestId('test-version-detail');
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   // latestDraftVersion should be true even though 123 is not in the versions list
   expect(el.getAttribute('data-islatestversion')).toEqual('true');
 });
 
 test('HistoryViewer handles isListView correctly with partial compare mode', async () => {
   const { container } = render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      },
-      compare: {
-        versionFrom: {
-          version: 13
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
         },
-        versionTo: false
-      },
-      isInGridField: true
-    })}
-    />
+        compare: {
+          versionFrom: {
+            version: 13,
+          },
+          versionTo: false,
+        },
+        isInGridField: true,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   const lists = await screen.findAllByTestId('test-list');
@@ -612,15 +668,18 @@ test('HistoryViewer handles isListView correctly with partial compare mode', asy
 });
 
 test('HistoryViewer passes onAfterRevert callback to VersionDetailComponent', async () => {
-  const VersionDetailComponent = jest.fn(() => <div data-testid="version-detail" />);
+  const VersionDetailComponent = jest.fn(() => (
+    <div data-testid="version-detail" />
+  ));
   render(
-    <HistoryViewer {...makeProps({
-      currentVersion: {
-        version: 14
-      },
-      VersionDetailComponent
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        currentVersion: {
+          version: 14,
+        },
+        VersionDetailComponent,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('version-detail');
@@ -632,20 +691,25 @@ test('HistoryViewer passes onAfterRevert callback to VersionDetailComponent', as
 test('HistoryViewer passes ListComponent versions from state', async () => {
   const ListComponent = jest.fn(({ versions }) => (
     <div data-testid="test-list">
-      {versions.map(v => <div key={v.version} data-testid="test-version" data-id={v.version}/>)}
+      {versions.map((v) => (
+        <div key={v.version} data-testid="test-version" data-id={v.version} />
+      ))}
     </div>
   ));
   render(
-    <HistoryViewer {...makeProps({
-      ListComponent
-    })}
-    />
+    <HistoryViewer
+      {...makeProps({
+        ListComponent,
+      })}
+    />,
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-list');
-  await new Promise(resolve => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
   expect(ListComponent).toHaveBeenCalled();
-  const callArgs = ListComponent.mock.calls.find(args => args[0].versions && args[0].versions.length > 0);
+  const callArgs = ListComponent.mock.calls.find(
+    (args) => args[0].versions && args[0].versions.length > 0,
+  );
   expect(callArgs).toBeDefined();
   expect(callArgs[0].versions).toHaveLength(2);
   expect(callArgs[0].versions[0].version).toBe(14);

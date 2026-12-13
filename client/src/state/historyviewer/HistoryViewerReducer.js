@@ -16,7 +16,10 @@ const initialState = {
  * @param {string} type - Name of the dispatched action.
  * @param {object} payload - Optional data passed with the action.
  */
-export default function historyViewerReducer(state = initialState, { type, payload } = {}) {
+export default function historyViewerReducer(
+  state = initialState,
+  { type, payload } = {},
+) {
   switch (type) {
     case HISTORY_VIEWER.SET_CURRENT_PAGE: {
       return {
@@ -43,10 +46,7 @@ export default function historyViewerReducer(state = initialState, { type, paylo
     case HISTORY_VIEWER.ADD_MESSAGE: {
       return {
         ...state,
-        messages: [
-          payload,
-          ...state.messages,
-        ],
+        messages: [payload, ...state.messages],
       };
     }
 
@@ -61,7 +61,7 @@ export default function historyViewerReducer(state = initialState, { type, paylo
       const initialCompare = {
         versionFrom: false,
         versionTo: false,
-        ...state.compare
+        ...state.compare,
       };
 
       return {
@@ -71,7 +71,9 @@ export default function historyViewerReducer(state = initialState, { type, paylo
     }
 
     case HISTORY_VIEWER.SET_COMPARE_FROM: {
-      let { compare: { versionFrom, versionTo } } = state;
+      let {
+        compare: { versionFrom, versionTo },
+      } = state;
       versionFrom = payload.version || false;
 
       if (!versionFrom) {
@@ -87,7 +89,9 @@ export default function historyViewerReducer(state = initialState, { type, paylo
     }
 
     case HISTORY_VIEWER.SET_COMPARE_TO: {
-      let { compare: { versionFrom, versionTo } } = state;
+      let {
+        compare: { versionFrom, versionTo },
+      } = state;
       versionTo = payload.version || false;
 
       // A normal `diff` always shows what it takes turn FROM into TO

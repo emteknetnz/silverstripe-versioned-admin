@@ -16,54 +16,55 @@ function makeProps(obj = {}) {
     showHeader: true,
     extraClass: 'history-viewer__table',
     messages: [],
-    ...obj
+    ...obj,
   };
 }
 
 test('HistoryViewerVersionList returns an unordered list', () => {
-  const { container } = render(
-    <HistoryViewerVersionList {...makeProps()} />
-  );
+  const { container } = render(<HistoryViewerVersionList {...makeProps()} />);
   expect(container.querySelector('ul.history-viewer__table')).not.toBeNull();
 });
 
 test('HistoryViewerVersionList renders with correct role attribute', () => {
-  const { container } = render(
-    <HistoryViewerVersionList {...makeProps()} />
-  );
+  const { container } = render(<HistoryViewerVersionList {...makeProps()} />);
   expect(container.querySelector('ul[role="table"]')).not.toBeNull();
 });
 
 test('HistoryViewerVersionList applies extraClass to the table', () => {
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ extraClass: 'custom-class' })} />
+    <HistoryViewerVersionList {...makeProps({ extraClass: 'custom-class' })} />,
   );
   expect(container.querySelector('ul.custom-class')).not.toBeNull();
 });
 
 test('HistoryViewerVersionList applies headerless class when showHeader is false', () => {
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ showHeader: false })} />
+    <HistoryViewerVersionList {...makeProps({ showHeader: false })} />,
   );
-  expect(container.querySelector('ul.history-viewer__table--headerless')).not.toBeNull();
+  expect(
+    container.querySelector('ul.history-viewer__table--headerless'),
+  ).not.toBeNull();
 });
 
 test('HistoryViewerVersionList does not apply headerless class when showHeader is true', () => {
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ showHeader: true })} />
+    <HistoryViewerVersionList {...makeProps({ showHeader: true })} />,
   );
   const ul = container.querySelector('ul');
-  expect(ul.classList.contains('history-viewer__table--headerless')).toBe(false);
+  expect(ul.classList.contains('history-viewer__table--headerless')).toBe(
+    false,
+  );
 });
 
 test('HistoryViewerVersionList renders HeadingComponent when showHeader is true', () => {
   const HeadingComponent = jest.fn(() => <li data-testid="heading" />);
   render(
-    <HistoryViewerVersionList {...makeProps({
-      showHeader: true,
-      HeadingComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        showHeader: true,
+        HeadingComponent,
+      })}
+    />,
   );
   expect(screen.getByTestId('heading')).not.toBeNull();
   expect(HeadingComponent).toHaveBeenCalled();
@@ -72,11 +73,12 @@ test('HistoryViewerVersionList renders HeadingComponent when showHeader is true'
 test('HistoryViewerVersionList does not render HeadingComponent when showHeader is false', () => {
   const HeadingComponent = jest.fn(() => <li data-testid="heading" />);
   render(
-    <HistoryViewerVersionList {...makeProps({
-      showHeader: false,
-      HeadingComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        showHeader: false,
+        HeadingComponent,
+      })}
+    />,
   );
   expect(screen.queryByTestId('heading')).toBeNull();
 });
@@ -84,15 +86,19 @@ test('HistoryViewerVersionList does not render HeadingComponent when showHeader 
 test('HistoryViewerVersionList passes compareModeAvailable to HeadingComponent', () => {
   const HeadingComponent = jest.fn(() => <li />);
   render(
-    <HistoryViewerVersionList {...makeProps({
-      compareModeAvailable: true,
-      HeadingComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        compareModeAvailable: true,
+        HeadingComponent,
+      })}
+    />,
   );
-  expect(HeadingComponent).toHaveBeenCalledWith(expect.objectContaining({
-    compareModeAvailable: true,
-  }), expect.anything());
+  expect(HeadingComponent).toHaveBeenCalledWith(
+    expect.objectContaining({
+      compareModeAvailable: true,
+    }),
+    expect.anything(),
+  );
 });
 
 test('HistoryViewerVersionList renders multiple VersionComponents for each version', () => {
@@ -103,11 +109,12 @@ test('HistoryViewerVersionList renders multiple VersionComponents for each versi
     { version: 3, draft: false, published: true },
   ];
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        VersionComponent,
+      })}
+    />,
   );
   const versionElements = screen.getAllByTestId('version');
   expect(versionElements).toHaveLength(3);
@@ -118,15 +125,19 @@ test('HistoryViewerVersionList passes version data to VersionComponent', () => {
   const VersionComponent = jest.fn(() => <div />);
   const testVersion = { version: 42, draft: false, published: true };
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions: [testVersion],
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions: [testVersion],
+        VersionComponent,
+      })}
+    />,
   );
-  expect(VersionComponent).toHaveBeenCalledWith(expect.objectContaining({
-    version: testVersion,
-  }), expect.anything());
+  expect(VersionComponent).toHaveBeenCalledWith(
+    expect.objectContaining({
+      version: testVersion,
+    }),
+    expect.anything(),
+  );
 });
 
 test('HistoryViewerVersionList marks current version as active when not in compare mode', () => {
@@ -138,13 +149,14 @@ test('HistoryViewerVersionList marks current version as active when not in compa
     { version: 3, draft: false, published: true },
   ];
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      currentVersion,
-      compare: false,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        currentVersion,
+        compare: false,
+        VersionComponent,
+      })}
+    />,
   );
   const calls = VersionComponent.mock.calls;
   expect(calls[1][0].isActive).toBe(true);
@@ -163,12 +175,13 @@ test('HistoryViewerVersionList marks versionFrom as active in compare mode', () 
   ];
   const compare = { versionFrom, versionTo };
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      compare,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        compare,
+        VersionComponent,
+      })}
+    />,
   );
   const calls = VersionComponent.mock.calls;
   expect(calls[0][0].isActive).toBe(true);
@@ -186,12 +199,13 @@ test('HistoryViewerVersionList marks versionTo as active in compare mode', () =>
   ];
   const compare = { versionFrom, versionTo };
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      compare,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        compare,
+        VersionComponent,
+      })}
+    />,
   );
   const calls = VersionComponent.mock.calls;
   expect(calls[2][0].isActive).toBe(true);
@@ -204,20 +218,17 @@ test('HistoryViewerVersionList ignores currentVersion when in compare mode', () 
   const currentVersion = { version: 2, draft: false, published: true };
   const versionFrom = { version: 1, draft: false, published: true };
   const versionTo = { version: 3, draft: false, published: true };
-  const versions = [
-    versionFrom,
-    currentVersion,
-    versionTo,
-  ];
+  const versions = [versionFrom, currentVersion, versionTo];
   const compare = { versionFrom, versionTo };
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      currentVersion,
-      compare,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        currentVersion,
+        compare,
+        VersionComponent,
+      })}
+    />,
   );
   const calls = VersionComponent.mock.calls;
   expect(calls[1][0].isActive).toBe(false);
@@ -230,11 +241,12 @@ test('HistoryViewerVersionList renders messages when provided', () => {
     { id: '2', message: 'Message 2', type: 'warning' },
   ];
   render(
-    <HistoryViewerVersionList {...makeProps({
-      messages,
-      FormAlertComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        messages,
+        FormAlertComponent,
+      })}
+    />,
   );
   const alerts = screen.getAllByTestId('alert');
   expect(alerts).toHaveLength(2);
@@ -245,21 +257,25 @@ test('HistoryViewerVersionList passes message data to FormAlertComponent', () =>
   const FormAlertComponent = jest.fn(() => <div />);
   const testMessage = { id: 'msg-1', message: 'Test message', type: 'error' };
   render(
-    <HistoryViewerVersionList {...makeProps({
-      messages: [testMessage],
-      FormAlertComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        messages: [testMessage],
+        FormAlertComponent,
+      })}
+    />,
   );
-  expect(FormAlertComponent).toHaveBeenCalledWith(expect.objectContaining({
-    type: testMessage.type,
-    value: testMessage.message,
-  }), expect.anything());
+  expect(FormAlertComponent).toHaveBeenCalledWith(
+    expect.objectContaining({
+      type: testMessage.type,
+      value: testMessage.message,
+    }),
+    expect.anything(),
+  );
 });
 
 test('HistoryViewerVersionList does not render messages container when no messages', () => {
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ messages: [] })} />
+    <HistoryViewerVersionList {...makeProps({ messages: [] })} />,
   );
   expect(container.querySelector('.history-viewer__messages')).toBeNull();
 });
@@ -269,33 +285,40 @@ test('HistoryViewerVersionList passes compare and compareModeAvailable to Versio
   const compare = false;
   const compareModeAvailable = true;
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions: [{ version: 1, draft: false }],
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions: [{ version: 1, draft: false }],
+        compare,
+        compareModeAvailable,
+        VersionComponent,
+      })}
+    />,
+  );
+  expect(VersionComponent).toHaveBeenCalledWith(
+    expect.objectContaining({
       compare,
       compareModeAvailable,
-      VersionComponent,
-    })}
-    />
+    }),
+    expect.anything(),
   );
-  expect(VersionComponent).toHaveBeenCalledWith(expect.objectContaining({
-    compare,
-    compareModeAvailable,
-  }), expect.anything());
 });
 
 test('HistoryViewerVersionList uses version number as key', () => {
-  const VersionComponent = ({ version }) => <div key={version.version}>{version.version}</div>;
+  const VersionComponent = ({ version }) => (
+    <div key={version.version}>{version.version}</div>
+  );
   const versions = [
     { version: 1, draft: false, published: true },
     { version: 5, draft: false, published: true },
     { version: 10, draft: false, published: true },
   ];
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        VersionComponent,
+      })}
+    />,
   );
   expect(container.textContent).toContain('1');
   expect(container.textContent).toContain('5');
@@ -305,21 +328,23 @@ test('HistoryViewerVersionList uses version number as key', () => {
 test('HistoryViewerVersionList renders empty list when no versions provided', () => {
   const VersionComponent = jest.fn(() => <div data-testid="version" />);
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions: [],
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions: [],
+        VersionComponent,
+      })}
+    />,
   );
   expect(screen.queryByTestId('version')).toBeNull();
 });
 
 test('HistoryViewerVersionList handles object extraClass', () => {
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({
-      extraClass: { 'custom-class': true, 'another-class': true }
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        extraClass: { 'custom-class': true, 'another-class': true },
+      })}
+    />,
   );
   const ul = container.querySelector('ul');
   expect(ul.classList.contains('custom-class')).toBe(true);
@@ -328,10 +353,11 @@ test('HistoryViewerVersionList handles object extraClass', () => {
 
 test('HistoryViewerVersionList handles array extraClass', () => {
   const { container } = render(
-    <HistoryViewerVersionList {...makeProps({
-      extraClass: ['custom-class', 'another-class']
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        extraClass: ['custom-class', 'another-class'],
+      })}
+    />,
   );
   const ul = container.querySelector('ul');
   expect(ul.classList.contains('custom-class')).toBe(true);
@@ -350,12 +376,13 @@ test('HistoryViewerVersionList does not mark inactive versions as active in comp
   ];
   const compare = { versionFrom, versionTo };
   render(
-    <HistoryViewerVersionList {...makeProps({
-      versions,
-      compare,
-      VersionComponent,
-    })}
-    />
+    <HistoryViewerVersionList
+      {...makeProps({
+        versions,
+        compare,
+        VersionComponent,
+      })}
+    />,
   );
   const calls = VersionComponent.mock.calls;
   expect(calls[1][0].isActive).toBe(false);
@@ -363,8 +390,6 @@ test('HistoryViewerVersionList does not mark inactive versions as active in comp
 });
 
 test('HistoryViewerVersionList renders main wrapper div with correct class', () => {
-  const { container } = render(
-    <HistoryViewerVersionList {...makeProps()} />
-  );
+  const { container } = render(<HistoryViewerVersionList {...makeProps()} />);
   expect(container.querySelector('div.history-viewer__list')).not.toBeNull();
 });

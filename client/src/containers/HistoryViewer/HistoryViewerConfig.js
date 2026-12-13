@@ -5,7 +5,8 @@ import { inject } from 'lib/Injector';
 const historyViewerConfig = (HistoryViewer) => {
   const HistoryViewerConfigProvider = (props) => {
     const getConfig = () => {
-      const sectionKey = 'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
+      const sectionKey =
+        'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
       return Config.getSection(sectionKey);
     };
 
@@ -14,17 +15,12 @@ const historyViewerConfig = (HistoryViewer) => {
       if (compare) {
         return {
           formName: 'compareForm',
-          queryParts: [
-            'RecordVersionFrom=:from',
-            'RecordVersionTo=:to',
-          ],
+          queryParts: ['RecordVersionFrom=:from', 'RecordVersionTo=:to'],
         };
       }
       return {
         formName: 'versionForm',
-        queryParts: [
-          'RecordVersion=:version',
-        ],
+        queryParts: ['RecordVersion=:version'],
       };
     };
 
@@ -32,7 +28,9 @@ const historyViewerConfig = (HistoryViewer) => {
       const config = getConfig();
       const { formName, queryParts } = getSchemaUrlDetails();
       const schemaUrlBase = `${config.form[formName].schemaUrl}/:id`;
-      const schemaUrlQuery = queryParts.concat('RecordClass=:class&RecordID=:id').join('&');
+      const schemaUrlQuery = queryParts
+        .concat('RecordClass=:class&RecordID=:id')
+        .join('&');
       return `${schemaUrlBase}?${schemaUrlQuery}`;
     };
 
@@ -43,16 +41,10 @@ const historyViewerConfig = (HistoryViewer) => {
       schemaUrl: getSchemaUrl(),
     };
 
-    return (
-      <HistoryViewer
-        {...componentProps}
-      />
-    );
+    return <HistoryViewer {...componentProps} />;
   };
 
-  return inject(
-    ['HistoryViewer']
-  )(HistoryViewerConfigProvider);
+  return inject(['HistoryViewer'])(HistoryViewerConfigProvider);
 };
 
 export default historyViewerConfig;

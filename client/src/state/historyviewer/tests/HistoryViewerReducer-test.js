@@ -32,10 +32,9 @@ describe('HistoryViewerReducer', () => {
       const result = historyViewerReducer(state, {
         type: 'HISTORY_VIEWER.SHOW_VERSION',
         payload: {
-          version:
-            {
-              version: 23
-            }
+          version: {
+            version: 23,
+          },
         },
       });
 
@@ -71,10 +70,12 @@ describe('HistoryViewerReducer', () => {
 
   describe('CLEAR_MESSAGES', () => {
     it('clears all messages from the store', () => {
-      state.messages = [{
-        type: 'success',
-        message: 'hello world',
-      }];
+      state.messages = [
+        {
+          type: 'success',
+          message: 'hello world',
+        },
+      ];
 
       const result = historyViewerReducer(state, {
         type: 'HISTORY_VIEWER.CLEAR_MESSAGES',
@@ -139,10 +140,9 @@ describe('HistoryViewerReducer', () => {
       const result = historyViewerReducer(state, {
         type: 'HISTORY_VIEWER.SET_COMPARE_FROM',
         payload: {
-          version:
-            {
-              version: 47
-            }
+          version: {
+            version: 47,
+          },
         },
       });
 
@@ -154,17 +154,17 @@ describe('HistoryViewerReducer', () => {
         ...state,
         compare: {
           versionFrom: {
-            version: 50
+            version: 50,
           },
           versionTo: {
-            version: 80
-          }
+            version: 80,
+          },
         },
       };
 
       const result = historyViewerReducer(state, {
         type: 'HISTORY_VIEWER.SET_COMPARE_FROM',
-        payload: {}
+        payload: {},
       });
 
       expect(result.compare.versionFrom.version).toBe(80);
@@ -197,7 +197,7 @@ describe('HistoryViewerReducer', () => {
       const result = historyViewerReducer(state, {
         type: 'HISTORY_VIEWER.SET_COMPARE_TO',
         payload: {
-          version: { Version: 85 }
+          version: { Version: 85 },
         },
       });
 
@@ -209,11 +209,11 @@ describe('HistoryViewerReducer', () => {
         ...state,
         compare: {
           versionFrom: {
-            version: 50
+            version: 50,
           },
           versionTo: {
-            version: 100
-          }
+            version: 100,
+          },
         },
       };
 
@@ -221,8 +221,8 @@ describe('HistoryViewerReducer', () => {
         type: 'HISTORY_VIEWER.SET_COMPARE_TO',
         payload: {
           version: {
-            version: 25
-          }
+            version: 25,
+          },
         },
       });
 

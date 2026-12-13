@@ -13,9 +13,7 @@ jQuery.entwine('ss', ($) => {
 
     onmatch() {
       const cmsContent = this.closest('.cms-content').attr('id');
-      const context = (cmsContent)
-        ? { context: cmsContent }
-        : {};
+      const context = cmsContent ? { context: cmsContent } : {};
 
       const HistoryViewerComponent = loadComponent('HistoryViewer', context);
       const schemaData = this.data('schema');
@@ -24,7 +22,9 @@ jQuery.entwine('ss', ($) => {
         ...schemaData.data,
         // If the HistoryViewerField is instantiated via a GridFieldDetailForm, it will not
         // have this class attached (see CMSPageHistoryViewerController).
-        isInGridField: schemaData.data.isInGridField || !this.hasClass('history-viewer--standalone'),
+        isInGridField:
+          schemaData.data.isInGridField ||
+          !this.hasClass('history-viewer--standalone'),
       };
 
       const root = createRoot(this[0]);
@@ -38,7 +38,7 @@ jQuery.entwine('ss', ($) => {
         root.unmount();
         this.setReactRoot(null);
       }
-    }
+    },
   });
 
   // Prevent the default anchor behaviour for any CMS tab links that are rendered in
@@ -47,7 +47,7 @@ jQuery.entwine('ss', ($) => {
     onclick(e) {
       e.preventDefault();
       this._super(e);
-    }
+    },
   });
 
   // Work arounds for the CMS not rendering entirely in react yet
@@ -63,20 +63,16 @@ jQuery.entwine('ss', ($) => {
     },
     onunmatch() {
       $('.toolbar--south.cms-content-actions').show();
-    }
+    },
   });
   $('.tab.tab--history-viewer .history-viewer__version-detail').entwine({
     onmatch() {
-      this
-        .parent()
-        .css('padding-bottom', '3rem')
-        .next('.toolbar--south')
-        .css({
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0
-        });
-    }
+      this.parent().css('padding-bottom', '3rem').next('.toolbar--south').css({
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+      });
+    },
   });
 });

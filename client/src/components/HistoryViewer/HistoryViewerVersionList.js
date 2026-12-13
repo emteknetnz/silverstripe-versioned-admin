@@ -26,10 +26,11 @@ const HistoryViewerVersionList = ({
    *
    * @returns {string}
    */
-  const getClassNames = () => classnames(extraClass, {
-    table: true,
-    'history-viewer__table--headerless': !showHeader,
-  });
+  const getClassNames = () =>
+    classnames(extraClass, {
+      table: true,
+      'history-viewer__table--headerless': !showHeader,
+    });
 
   /**
    * Compares provided version object to see if it is one of the selected ones in the store.
@@ -51,11 +52,13 @@ const HistoryViewerVersionList = ({
    */
   const isVersionActive = (version) => {
     const { versionFrom, versionTo } = compare;
-    const isCurrent = currentVersion && currentVersion.version === version.version;
-    const isCompareFrom = versionFrom && versionFrom.version === version.version;
+    const isCurrent =
+      currentVersion && currentVersion.version === version.version;
+    const isCompareFrom =
+      versionFrom && versionFrom.version === version.version;
     const isCompareTo = versionTo && versionTo.version === version.version;
     // `|| false` is used to convert falsy values like undefined to a proper boolean false
-    return ((!compare && isCurrent) || isCompareFrom || isCompareTo) || false;
+    return (!compare && isCurrent) || isCompareFrom || isCompareTo || false;
   };
 
   /**
@@ -69,16 +72,14 @@ const HistoryViewerVersionList = ({
     }
     return (
       <div className="history-viewer__messages">
-        {
-          messages.map((data) => (
-            <FormAlertComponent
-              key={data.id}
-              type={data.type}
-              value={data.message}
-              closeLabel={i18n._t('HistoryViewerVersionList.CLOSE', 'Close')}
-            />
-          ))
-        }
+        {messages.map((data) => (
+          <FormAlertComponent
+            key={data.id}
+            type={data.type}
+            value={data.message}
+            closeLabel={i18n._t('HistoryViewerVersionList.CLOSE', 'Close')}
+          />
+        ))}
       </div>
     );
   };
@@ -101,24 +102,26 @@ const HistoryViewerVersionList = ({
       {renderMessages()}
       <ul className={getClassNames()} role="table">
         {renderHeader()}
-        {
-          versions.map((version) => (
-            <VersionComponent
-              key={version.version}
-              isActive={isVersionActive(version)}
-              version={version}
-              compare={compare}
-              compareModeAvailable={compareModeAvailable}
-            />
-          ))
-        }
+        {versions.map((version) => (
+          <VersionComponent
+            key={version.version}
+            isActive={isVersionActive(version)}
+            version={version}
+            compare={compare}
+            compareModeAvailable={compareModeAvailable}
+          />
+        ))}
       </ul>
     </div>
   );
 };
 
 HistoryViewerVersionList.propTypes = {
-  extraClass: PropTypes.oneOfType([PropTypes.string, PropTypes.array, PropTypes.object]),
+  extraClass: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.array,
+    PropTypes.object,
+  ]),
   showHeader: PropTypes.bool,
   FormAlertComponent: PropTypes.elementType.isRequired,
   HeadingComponent: PropTypes.elementType.isRequired,
@@ -130,7 +133,8 @@ HistoryViewerVersionList.propTypes = {
 };
 
 function mapStateToProps(state) {
-  const { messages, compare, currentVersion } = state.versionedAdmin.historyViewer;
+  const { messages, compare, currentVersion } =
+    state.versionedAdmin.historyViewer;
   return {
     messages,
     compare,
@@ -152,6 +156,6 @@ export default compose(
       HeadingComponent: HistoryViewerHeading,
       VersionComponent: HistoryViewerVersion,
     }),
-    () => 'VersionedAdmin.HistoryViewer.HistoryViewerVersionList'
-  )
+    () => 'VersionedAdmin.HistoryViewer.HistoryViewerVersionList',
+  ),
 )(MemoizedHistoryViewerVersionList);

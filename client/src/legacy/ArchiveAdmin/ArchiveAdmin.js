@@ -9,7 +9,7 @@ jQuery.entwine('ss', ($) => {
     onmatch() {
       $(this).attr('readonly', false);
       $(this).attr('disabled', false);
-    }
+    },
   });
 
   $('.ArchiveAdmin .other-model-selector select').entwine({
@@ -27,6 +27,6 @@ jQuery.entwine('ss', ($) => {
 
         $('.cms-container').loadPanel(url, '', { pjax: 'CurrentForm' });
       }
-    }
+    },
   });
 });

@@ -30,16 +30,23 @@ const HistoryViewerToolbar = ({
    * @returns Promise
    */
   const handleRevert = () => {
-    const sectionConfig = Config.getSection('SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController');
+    const sectionConfig = Config.getSection(
+      'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController',
+    );
     const url = sectionConfig.endpoints.revert;
     setIsReverting(true);
-    backend.post(url, {
-      id: recordId,
-      toVersion: versionId,
-      dataClass: recordClass,
-    }, {
-      'X-SecurityID': Config.get('SecurityID')
-    })
+    backend
+      .post(
+        url,
+        {
+          id: recordId,
+          toVersion: versionId,
+          dataClass: recordClass,
+        },
+        {
+          'X-SecurityID': Config.get('SecurityID'),
+        },
+      )
       .then(() => {
         showToolbarSuccessMessage(versionId);
         onAfterRevert();
@@ -52,29 +59,42 @@ const HistoryViewerToolbar = ({
 
   let revertButtonTitle = '';
   if (isReverting) {
-    revertButtonTitle = i18n._t('HistoryViewerToolbar.REVERT_IN_PROGRESS', 'Revert in progress...');
+    revertButtonTitle = i18n._t(
+      'HistoryViewerToolbar.REVERT_IN_PROGRESS',
+      'Revert in progress...',
+    );
   } else if (isLatestVersion) {
-    revertButtonTitle = i18n._t('HistoryViewerToolbar.REVERT_UNAVAILABLE', 'Unavailable for the current version');
+    revertButtonTitle = i18n._t(
+      'HistoryViewerToolbar.REVERT_UNAVAILABLE',
+      'Unavailable for the current version',
+    );
   }
 
   return (
     <div className="toolbar toolbar--south">
       <div className="btn-toolbar">
-        { isRevertable && <FormActionComponent
-          onClick={handleRevert}
-          icon="back-in-time"
-          name="revert"
-          attributes={{
-            title: revertButtonTitle,
-          }}
-          data={{
-            buttonStyle: 'warning'
-          }}
-          disabled={isLatestVersion || isReverting || forceDisabled}
-          loading={isReverting}
-          title={i18n._t('HistoryViewerToolbar.REVERT_TO_VERSION', 'Revert to this version')}
-        /> }
-        { isPreviewable && <ViewModeComponent id="history-viewer-edit-mode" area="edit" /> }
+        {isRevertable && (
+          <FormActionComponent
+            onClick={handleRevert}
+            icon="back-in-time"
+            name="revert"
+            attributes={{
+              title: revertButtonTitle,
+            }}
+            data={{
+              buttonStyle: 'warning',
+            }}
+            disabled={isLatestVersion || isReverting || forceDisabled}
+            loading={isReverting}
+            title={i18n._t(
+              'HistoryViewerToolbar.REVERT_TO_VERSION',
+              'Revert to this version',
+            )}
+          />
+        )}
+        {isPreviewable && (
+          <ViewModeComponent id="history-viewer-edit-mode" area="edit" />
+        )}
       </div>
     </div>
   );
@@ -99,12 +119,17 @@ HistoryViewerToolbar.propTypes = {
 function mapDispatchToProps(dispatch) {
   return {
     showToolbarSuccessMessage(versionId) {
-      dispatch(addMessage(
-        i18n.sprintf(
-          i18n._t('HistoryViewerToolbar.REVERTED_MESSAGE', 'Successfully reverted to version %s'),
-          versionId
-        )
-      ));
+      dispatch(
+        addMessage(
+          i18n.sprintf(
+            i18n._t(
+              'HistoryViewerToolbar.REVERTED_MESSAGE',
+              'Successfully reverted to version %s',
+            ),
+            versionId,
+          ),
+        ),
+      );
       dispatch(showList());
     },
   };
@@ -120,6 +145,6 @@ export default compose(
       FormActionComponent,
       ViewModeComponent,
     }),
-    () => 'VersionedAdmin.HistoryViewer.Toolbar'
-  )
+    () => 'VersionedAdmin.HistoryViewer.Toolbar',
+  ),
 )(HistoryViewerToolbar);

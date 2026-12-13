@@ -10,3 +10,7 @@ coverage/
 /_resources/
 composer.lock
 /.yarn/
+/client/dist/
+/node_modules/
+.eslintcache
+.stylelintcache

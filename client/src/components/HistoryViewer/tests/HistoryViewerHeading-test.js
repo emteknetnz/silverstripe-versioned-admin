@@ -22,21 +22,24 @@ function makeProps(obj = {}) {
     compareModeSelected: false,
     onCompareModeSelect: jest.fn(),
     onCompareModeUnselect: jest.fn(),
-    ...obj
+    ...obj,
   };
 }
 
 test('HistoryViewerHeading triggers mapDispatchToProps functions to notify and update the Redux store', () => {
   const onCompareModeUnselect = jest.fn();
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeSelected: true,
-      onCompareModeUnselect
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeSelected: true,
+        onCompareModeUnselect,
+      })}
+    />,
   );
   act(() => {
-    fireEvent.click(container.querySelector('.history-viewer-heading__compare-mode-checkbox'));
+    fireEvent.click(
+      container.querySelector('.history-viewer-heading__compare-mode-checkbox'),
+    );
   });
   expect(onCompareModeUnselect).toHaveBeenCalled();
 });
@@ -44,14 +47,17 @@ test('HistoryViewerHeading triggers mapDispatchToProps functions to notify and u
 test('HistoryViewerHeading simulates change event in disabled compare mode', () => {
   const onCompareModeSelect = jest.fn();
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeSelected: false,
-      onCompareModeSelect
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeSelected: false,
+        onCompareModeSelect,
+      })}
+    />,
   );
   act(() => {
-    fireEvent.click(container.querySelector('.history-viewer-heading__compare-mode-checkbox'));
+    fireEvent.click(
+      container.querySelector('.history-viewer-heading__compare-mode-checkbox'),
+    );
   });
   expect(onCompareModeSelect).toHaveBeenCalled();
 });
@@ -60,31 +66,47 @@ test('HistoryViewerHeading renders header structure with correct roles and text'
   const { container } = render(<HistoryViewerHeading {...makeProps()} />);
   const heading = container.querySelector('.history-viewer__heading');
   expect(heading.getAttribute('role')).toBe('row');
-  expect(container.querySelector('.history-viewer__version-no').getAttribute('role')).toBe('columnheader');
-  expect(container.querySelector('.history-viewer__version-state').getAttribute('role')).toBe('columnheader');
-  expect(container.querySelector('.history-viewer__author').getAttribute('role')).toBe('columnheader');
-  expect(container.querySelector('.history-viewer__actions').getAttribute('role')).toBe('columnheader');
+  expect(
+    container.querySelector('.history-viewer__version-no').getAttribute('role'),
+  ).toBe('columnheader');
+  expect(
+    container
+      .querySelector('.history-viewer__version-state')
+      .getAttribute('role'),
+  ).toBe('columnheader');
+  expect(
+    container.querySelector('.history-viewer__author').getAttribute('role'),
+  ).toBe('columnheader');
+  expect(
+    container.querySelector('.history-viewer__actions').getAttribute('role'),
+  ).toBe('columnheader');
   expect(screen.getByText('Record')).not.toBeNull();
   expect(screen.getByText('Author')).not.toBeNull();
 });
 
 test('HistoryViewerHeading does not render dropdown when compare mode is not available', () => {
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeAvailable: false
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeAvailable: false,
+      })}
+    />,
   );
-  expect(container.querySelector('.history-viewer__actions-dropdown')).toBeNull();
-  expect(container.querySelector('.history-viewer-heading__compare-mode-checkbox')).toBeNull();
+  expect(
+    container.querySelector('.history-viewer__actions-dropdown'),
+  ).toBeNull();
+  expect(
+    container.querySelector('.history-viewer-heading__compare-mode-checkbox'),
+  ).toBeNull();
 });
 
 test('HistoryViewerHeading renders dropdown toggle button when compare mode is available', () => {
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeAvailable: true
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeAvailable: true,
+      })}
+    />,
   );
   const dropdown = container.querySelector('.history-viewer__actions-dropdown');
   expect(dropdown).not.toBeNull();
@@ -109,7 +131,9 @@ test('HistoryViewerHeading toggles dropdown visibility when toggle button is cli
 test('HistoryViewerHeading closes dropdown when Escape key is pressed', () => {
   const { container } = render(<HistoryViewerHeading {...makeProps()} />);
   const toggleButton = container.querySelector('.btn--no-text');
-  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
+  const checkbox = container.querySelector(
+    '.history-viewer-heading__compare-mode-checkbox',
+  );
   act(() => {
     fireEvent.click(toggleButton);
     fireEvent.keyDown(checkbox, { key: 'Escape' });
@@ -119,33 +143,43 @@ test('HistoryViewerHeading closes dropdown when Escape key is pressed', () => {
 
 test('HistoryViewerHeading checkbox renders with correct state when compare mode is selected', () => {
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeSelected: true
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeSelected: true,
+      })}
+    />,
   );
-  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
+  const checkbox = container.querySelector(
+    '.history-viewer-heading__compare-mode-checkbox',
+  );
   expect(checkbox.checked).toBe(true);
 });
 
 test('HistoryViewerHeading checkbox renders with correct state when compare mode is not selected', () => {
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeSelected: false
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeSelected: false,
+      })}
+    />,
   );
-  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
+  const checkbox = container.querySelector(
+    '.history-viewer-heading__compare-mode-checkbox',
+  );
   expect(checkbox.checked).toBe(false);
 });
 
 test('HistoryViewerHeading checkbox has correct accessibility attributes', () => {
   const { container } = render(<HistoryViewerHeading {...makeProps()} />);
-  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
+  const checkbox = container.querySelector(
+    '.history-viewer-heading__compare-mode-checkbox',
+  );
   expect(checkbox.getAttribute('id')).toBe('history-viewer-compare-two');
   expect(checkbox.getAttribute('type')).toBe('checkbox');
   expect(checkbox.classList.contains('no-change-track')).toBe(true);
-  const label = container.querySelector('label[for="history-viewer-compare-two"]');
+  const label = container.querySelector(
+    'label[for="history-viewer-compare-two"]',
+  );
   expect(label).not.toBeNull();
   expect(label.textContent).toBe('Compare two versions');
 });
@@ -153,13 +187,16 @@ test('HistoryViewerHeading checkbox has correct accessibility attributes', () =>
 test('HistoryViewerHeading calls onCompareModeSelect when checkbox is toggled from unchecked to checked', () => {
   const onCompareModeSelect = jest.fn();
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeSelected: false,
-      onCompareModeSelect
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeSelected: false,
+        onCompareModeSelect,
+      })}
+    />,
   );
-  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
+  const checkbox = container.querySelector(
+    '.history-viewer-heading__compare-mode-checkbox',
+  );
   act(() => {
     fireEvent.click(checkbox);
   });
@@ -169,13 +206,16 @@ test('HistoryViewerHeading calls onCompareModeSelect when checkbox is toggled fr
 test('HistoryViewerHeading calls onCompareModeUnselect when checkbox is toggled from checked to unchecked', () => {
   const onCompareModeUnselect = jest.fn();
   const { container } = render(
-    <HistoryViewerHeading {...makeProps({
-      compareModeSelected: true,
-      onCompareModeUnselect
-    })}
-    />
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeSelected: true,
+        onCompareModeUnselect,
+      })}
+    />,
   );
-  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
+  const checkbox = container.querySelector(
+    '.history-viewer-heading__compare-mode-checkbox',
+  );
   act(() => {
     fireEvent.click(checkbox);
   });
@@ -183,9 +223,14 @@ test('HistoryViewerHeading calls onCompareModeUnselect when checkbox is toggled 
 });
 
 test('HistoryViewerHeading respects default props', () => {
-  const { container } = render(<HistoryViewerHeading {...makeProps({
-    compareModeAvailable: undefined
-  })}
-  />);
-  expect(container.querySelector('.history-viewer__actions-dropdown')).not.toBeNull();
+  const { container } = render(
+    <HistoryViewerHeading
+      {...makeProps({
+        compareModeAvailable: undefined,
+      })}
+    />,
+  );
+  expect(
+    container.querySelector('.history-viewer__actions-dropdown'),
+  ).not.toBeNull();
 });

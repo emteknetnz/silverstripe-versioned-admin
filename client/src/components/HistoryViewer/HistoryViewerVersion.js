@@ -52,7 +52,8 @@ const HistoryViewerVersion = ({
     const defaultClasses = {
       'history-viewer__row': true,
       'history-viewer__row--current': isActive,
-      'history-viewer__row--comparison-selected': compare && !(compareFrom && compareTo),
+      'history-viewer__row--comparison-selected':
+        compare && !(compareFrom && compareTo),
     };
     return classNames(defaultClasses, extraClass);
   };
@@ -173,9 +174,7 @@ const HistoryViewerVersion = ({
    */
   const renderActions = () => {
     if (!isActive && !compare) {
-      return (
-        <span className="history-viewer__actions" role="cell" />
-      );
+      return <span className="history-viewer__actions" role="cell" />;
     }
     return (
       <span className="history-viewer__actions" role="cell">
@@ -186,7 +185,10 @@ const HistoryViewerVersion = ({
     );
   };
 
-  const rowTitle = i18n._t('HistoryViewerVersion.GO_TO_VERSION', 'Go to version {version}');
+  const rowTitle = i18n._t(
+    'HistoryViewerVersion.GO_TO_VERSION',
+    'Go to version {version}',
+  );
 
   return (
     <li className={getClassNames()} role="row">
@@ -201,10 +203,7 @@ const HistoryViewerVersion = ({
         <span className="history-viewer__version-no" role="cell">
           {version.version}
         </span>
-        <StateComponent
-          version={version}
-          isActive={isActive}
-        />
+        <StateComponent version={version} isActive={isActive} />
         <span className="history-viewer__author" role="cell">
           {getAuthor()}
         </span>
@@ -215,7 +214,11 @@ const HistoryViewerVersion = ({
 };
 
 HistoryViewerVersion.propTypes = {
-  extraClass: PropTypes.oneOfType([PropTypes.string, PropTypes.array, PropTypes.object]),
+  extraClass: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.array,
+    PropTypes.object,
+  ]),
   version: versionType,
   isActive: PropTypes.bool,
   onSelect: PropTypes.func,
@@ -246,7 +249,7 @@ function mapDispatchToProps(dispatch) {
     onCompareMode(version) {
       dispatch(setCompareFrom(version));
       dispatch(setCompareMode(true));
-    }
+    },
   };
 }
 
@@ -264,6 +267,6 @@ export default compose(
         context += `.${version.version}`;
       }
       return context;
-    }
-  )
+    },
+  ),
 )(HistoryViewerVersion);

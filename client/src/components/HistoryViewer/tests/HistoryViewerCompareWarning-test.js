@@ -19,20 +19,20 @@ function makeProps(obj = {}) {
   return {
     isCompare: false,
     onDismissCompare: jest.fn(),
-    ...obj
+    ...obj,
   };
 }
 
 test('HistoryViewerCompareWarning does not render when isCompare is false', () => {
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />,
   );
   expect(container.firstChild).toBeNull();
 });
 
 test('HistoryViewerCompareWarning renders when isCompare is true', () => {
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
   );
   const notice = container.querySelector('.history-viewer__compare-notice');
   expect(notice).not.toBeNull();
@@ -41,16 +41,16 @@ test('HistoryViewerCompareWarning renders when isCompare is true', () => {
 });
 
 test('HistoryViewerCompareWarning displays correct compare mode text', () => {
-  render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
-  );
-  expect(screen.getByText((content) => content.includes('Compare mode'))).not.toBeNull();
+  render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
+  expect(
+    screen.getByText((content) => content.includes('Compare mode')),
+  ).not.toBeNull();
   expect(screen.getByText('Select two versions')).not.toBeNull();
 });
 
 test('HistoryViewerCompareWarning displays message with strong tag', () => {
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
   );
   const strongElement = container.querySelector('.notice-message strong');
   expect(strongElement).not.toBeNull();
@@ -59,7 +59,7 @@ test('HistoryViewerCompareWarning displays message with strong tag', () => {
 
 test('HistoryViewerCompareWarning renders dismiss button with correct classes', () => {
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
   );
   const dismissButton = container.querySelector('.dismiss-button');
   expect(dismissButton).not.toBeNull();
@@ -67,16 +67,14 @@ test('HistoryViewerCompareWarning renders dismiss button with correct classes', 
 });
 
 test('HistoryViewerCompareWarning renders dismiss button with exit text', () => {
-  render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
-  );
+  render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
   const exitButton = screen.getByRole('button');
   expect(exitButton.textContent).toContain('Exit');
 });
 
 test('HistoryViewerCompareWarning renders cancel icon with aria-hidden', () => {
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
   );
   const icon = container.querySelector('.font-icon-cancel');
   expect(icon).not.toBeNull();
@@ -86,11 +84,12 @@ test('HistoryViewerCompareWarning renders cancel icon with aria-hidden', () => {
 test('HistoryViewerCompareWarning calls onDismissCompare when button is clicked', () => {
   const onDismissCompare = jest.fn();
   render(
-    <HistoryViewerCompareWarning {...makeProps({
-      isCompare: true,
-      onDismissCompare,
-    })}
-    />
+    <HistoryViewerCompareWarning
+      {...makeProps({
+        isCompare: true,
+        onDismissCompare,
+      })}
+    />,
   );
   const button = screen.getByRole('button');
   fireEvent.click(button);
@@ -100,11 +99,12 @@ test('HistoryViewerCompareWarning calls onDismissCompare when button is clicked'
 test('HistoryViewerCompareWarning button click does not call onDismissCompare when not in compare mode', () => {
   const onDismissCompare = jest.fn();
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({
-      isCompare: false,
-      onDismissCompare,
-    })}
-    />
+    <HistoryViewerCompareWarning
+      {...makeProps({
+        isCompare: false,
+        onDismissCompare,
+      })}
+    />,
   );
   const button = container.querySelector('button');
   expect(button).toBeNull();
@@ -113,7 +113,7 @@ test('HistoryViewerCompareWarning button click does not call onDismissCompare wh
 
 test('HistoryViewerCompareWarning renders with correct DOM structure', () => {
   const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
   );
   const notice = container.querySelector('.history-viewer__compare-notice');
   const message = notice.querySelector('.notice-message');
@@ -125,15 +125,15 @@ test('HistoryViewerCompareWarning renders with correct DOM structure', () => {
 
 test('HistoryViewerCompareWarning can switch between compare modes', () => {
   const { rerender, container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />,
   );
   expect(container.firstChild).toBeNull();
+  rerender(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
+  expect(
+    container.querySelector('.history-viewer__compare-notice'),
+  ).not.toBeNull();
   rerender(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />
-  );
-  expect(container.querySelector('.history-viewer__compare-notice')).not.toBeNull();
-  rerender(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />
+    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />,
   );
   expect(container.firstChild).toBeNull();
 });
@@ -141,11 +141,12 @@ test('HistoryViewerCompareWarning can switch between compare modes', () => {
 test('HistoryViewerCompareWarning multiple onDismissCompare calls', () => {
   const onDismissCompare = jest.fn();
   render(
-    <HistoryViewerCompareWarning {...makeProps({
-      isCompare: true,
-      onDismissCompare,
-    })}
-    />
+    <HistoryViewerCompareWarning
+      {...makeProps({
+        isCompare: true,
+        onDismissCompare,
+      })}
+    />,
   );
   const button = screen.getByRole('button');
   fireEvent.click(button);

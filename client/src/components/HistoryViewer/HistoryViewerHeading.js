@@ -57,7 +57,11 @@ const HistoryViewerHeading = ({
         toggle={toggle}
         className="history-viewer__actions-dropdown"
       >
-        <DropdownToggle className="btn--no-text" title={dropdownLabel} aria-label={dropdownLabel}>
+        <DropdownToggle
+          className="btn--no-text"
+          title={dropdownLabel}
+          aria-label={dropdownLabel}
+        >
           <span className="font-icon-sliders" aria-hidden="true" />
         </DropdownToggle>
         <DropdownMenu end>
@@ -71,8 +75,14 @@ const HistoryViewerHeading = ({
               onKeyDown={handleKeyDown}
               ref={checkboxRef}
             />
-            <label className="form-label form-check-label" htmlFor="history-viewer-compare-two">
-              {i18n._t('HistoryViewerHeading.COMPARE_VERSIONS', 'Compare two versions')}
+            <label
+              className="form-label form-check-label"
+              htmlFor="history-viewer-compare-two"
+            >
+              {i18n._t(
+                'HistoryViewerHeading.COMPARE_VERSIONS',
+                'Compare two versions',
+              )}
             </label>
           </div>
         </DropdownMenu>
@@ -82,7 +92,9 @@ const HistoryViewerHeading = ({
 
   return (
     <li className="history-viewer__heading" role="row">
-      <span className="history-viewer__version-no" role="columnheader">#</span>
+      <span className="history-viewer__version-no" role="columnheader">
+        #
+      </span>
       <span className="history-viewer__version-state" role="columnheader">
         {i18n._t('HistoryViewer.Record', 'Record')}
       </span>
@@ -122,6 +134,6 @@ function mapDispatchToProps(dispatch) {
 
 export { HistoryViewerHeading as Component };
 
-export default compose(
-  connect(mapStateToProps, mapDispatchToProps),
-)(HistoryViewerHeading);
+export default compose(connect(mapStateToProps, mapDispatchToProps))(
+  HistoryViewerHeading,
+);
