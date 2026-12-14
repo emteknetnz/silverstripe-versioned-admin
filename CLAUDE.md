@@ -8,7 +8,7 @@ This module is the history and versioning admin. It is part of the Silverstripe 
 
 ## Old code that remains
 
-keep 0, port 3, rewrite 12, delete 6 (21 files in all). The folders are `client/src/boot`, `components`, `containers`, `legacy`, `state` and `types`. Nothing here is converted in E0f. Epics: delete E2 6; port E7 3; rewrite E7 12.
+keep 0, port 3, rewrite 12, delete 6 (21 files in all). The folders are `client/src/boot`, `components`, `containers`, `legacy`, `state` and `types`. Nothing here was converted in E0f. Epics: delete E2 6; port E7 3; rewrite E7 12.
 
 ## Skills
 
