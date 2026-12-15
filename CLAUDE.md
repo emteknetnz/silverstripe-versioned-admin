@@ -4,7 +4,7 @@ This module is the history and versioning admin. It is part of the Silverstripe 
 
 ## Where the new code lives
 
-`client/src/**/*.ts(x)`; PHP in `src/` with tests in `tests/php/`; Vitest tests in `client/src/**/tests/*.test.ts(x)`.
+`client/src/**/*.ts(x)`; PHP in `src/` with tests in `tests/Controllers`, `tests/Extensions`, `tests/Forms`, `tests/Navigator` and `tests/ArchiveAdminTest.php`; Vitest tests in `client/src/**/tests/*.test.ts(x)`.
 
 ## Old code that remains
 
