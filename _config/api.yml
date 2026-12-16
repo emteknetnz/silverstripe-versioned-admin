@@ -1,0 +1,25 @@
+---
+Name: versionedadminapi
+---
+SilverStripe\Admin\Api\ApiController:
+  sub_resources:
+    - name: versions
+      list: SilverStripe\VersionedAdmin\Api\VersionList
+      item: SilverStripe\VersionedAdmin\Api\VersionReader
+---
+Name: versionedadminapi-cms
+After:
+  - '#cmsapi'
+Only:
+  moduleexists: silverstripe/cms
+---
+SilverStripe\Admin\Api\ActionRegistry:
+  actions:
+    - name: rollback
+      classes: [SilverStripe\CMS\Model\SiteTree]
+      can: canEdit
+      handler: SilverStripe\VersionedAdmin\Api\RollbackHandler
+SilverStripe\Admin\Api\MenuBuilder:
+  section_resources:
+    SilverStripe\VersionedAdmin\ArchiveAdmin:
+      - cms/pages

@@ -92,6 +92,16 @@ class DiffField extends HTMLReadonlyField
         return $newField;
     }
 
+    /**
+     * The value of the field in the REST API: the diff as HTML.
+     *
+     * @return array{html: string}
+     */
+    public function getApiValue(): array
+    {
+        return ['html' => (string) $this->getFormattedValue()];
+    }
+
     public function getSchemaDataDefaults()
     {
         return array_merge(
