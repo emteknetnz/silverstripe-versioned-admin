@@ -80,6 +80,7 @@ function makeProps(obj = {}) {
 function setupWindowConfig() {
   const sectionKey =
     'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
+  window.ss = window.ss || {};
   window.ss.config = {
     SecurityID: 1234567890,
     sections: [
