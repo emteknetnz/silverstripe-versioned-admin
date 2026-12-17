@@ -1,53 +1,53 @@
 {
-    "name": "silverstripe/versioned-admin",
-    "description": "SilverStripe versioned admin interface",
-    "type": "silverstripe-vendormodule",
-    "homepage": "http://silverstripe.org",
-    "license": "BSD-3-Clause",
-    "keywords": [
-        "silverstripe",
-        "versioned",
-        "admin"
-    ],
-    "authors": [
-        {
-            "name": "SilverStripe",
-            "homepage": "http://silverstripe.com"
-        },
-        {
-            "name": "The SilverStripe Community",
-            "homepage": "http://silverstripe.org"
-        }
-    ],
-    "require": {
-        "php": "^8.3",
-        "silverstripe/admin": "^4",
-        "silverstripe/framework": "^7",
-        "silverstripe/versioned": "^4"
+  "name": "silverstripe/versioned-admin",
+  "description": "SilverStripe versioned admin interface",
+  "type": "silverstripe-vendormodule",
+  "homepage": "http://silverstripe.org",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "silverstripe",
+    "versioned",
+    "admin"
+  ],
+  "authors": [
+    {
+      "name": "SilverStripe",
+      "homepage": "http://silverstripe.com"
     },
-    "require-dev": {
-        "phpunit/phpunit": "^11.3",
-        "squizlabs/php_codesniffer": "^3.7",
-        "silverstripe/cms": "^7",
-        "silverstripe/frameworktest": "^3",
-        "silverstripe/standards": "^1",
-        "phpstan/extension-installer": "^1.3"
-    },
-    "scripts": {
-        "lint": "phpcs src/ tests/",
-        "lint-clean": "phpcbf src/ tests/"
-    },
-    "extra": {
-        "expose": [
-            "client/dist"
-        ]
-    },
-    "autoload": {
-        "psr-4": {
-            "SilverStripe\\VersionedAdmin\\": "src/",
-            "SilverStripe\\VersionedAdmin\\Tests\\": "tests/"
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    {
+      "name": "The SilverStripe Community",
+      "homepage": "http://silverstripe.org"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "silverstripe/admin": "^4",
+    "silverstripe/framework": "^7",
+    "silverstripe/versioned": "^4"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.3",
+    "squizlabs/php_codesniffer": "^3.7",
+    "silverstripe/cms": "^7",
+    "silverstripe/frameworktest": "^3",
+    "silverstripe/standards": "^1",
+    "phpstan/extension-installer": "^1.3"
+  },
+  "scripts": {
+    "lint": "phpcs src/ tests/",
+    "lint-clean": "phpcbf src/ tests/"
+  },
+  "extra": {
+    "expose": [
+      "client/dist"
+    ]
+  },
+  "autoload": {
+    "psr-4": {
+      "SilverStripe\\VersionedAdmin\\": "src/",
+      "SilverStripe\\VersionedAdmin\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }

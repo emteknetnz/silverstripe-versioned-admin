@@ -6,9 +6,7 @@ jQuery.entwine('ss', ($) => {
    * Class: .cms-edit-form .btn-toolbar #Form_ItemEditForm_action_doUnpublish
    * Informing the user about the unpublish action while requiring confirmation
    */
-  $(
-    '.cms-edit-form .btn-toolbar #Form_ItemEditForm_action_doUnpublish',
-  ).entwine({
+  $('.cms-edit-form .btn-toolbar #Form_ItemEditForm_action_doUnpublish').entwine({
     /**
      * Function: onclick
      *

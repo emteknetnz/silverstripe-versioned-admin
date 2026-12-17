@@ -17,9 +17,7 @@ const HistoryViewerCompareWarning = ({ isCompare, onDismissCompare }) => {
   return (
     <div className="history-viewer__compare-notice alert alert-info">
       <span className="notice-message">
-        <strong>
-          {i18n._t('HistoryViewer.COMPARE_MODE', 'Compare mode')}:{' '}
-        </strong>
+        <strong>{i18n._t('HistoryViewer.COMPARE_MODE', 'Compare mode')}: </strong>
         {i18n._t('HistoryViewer.SELECT_PROMPT', 'Select two versions')}
       </span>
       <button className="btn dismiss-button" onClick={handleDismissCompare}>
@@ -51,7 +49,4 @@ function mapDispatchToProps(dispatch) {
 
 export { HistoryViewerCompareWarning as Component };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(HistoryViewerCompareWarning);
+export default connect(mapStateToProps, mapDispatchToProps)(HistoryViewerCompareWarning);

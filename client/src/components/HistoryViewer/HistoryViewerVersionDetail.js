@@ -29,8 +29,7 @@ const HistoryViewerVersionDetail = ({
    * Return whether or not we should be comparing two versions
    * @returns {boolean}
    */
-  const isCompareMode = () =>
-    compare && compare.versionFrom && compare.versionTo;
+  const isCompareMode = () => compare && compare.versionFrom && compare.versionTo;
 
   /**
    * Return whether or not we should be displaying the preview component
@@ -231,23 +230,12 @@ const MemoizedHistoryViewerVersionDetail = memo(HistoryViewerVersionDetail);
 export { MemoizedHistoryViewerVersionDetail as Component };
 
 export default inject(
-  [
-    'HistoryViewerVersionList',
-    'HistoryViewerToolbar',
-    'Preview',
-    'HistoryViewerCompareWarning',
-  ],
-  (
-    ListComponent,
-    ToolbarComponent,
-    PreviewComponent,
-    CompareWarningComponent,
-  ) => ({
+  ['HistoryViewerVersionList', 'HistoryViewerToolbar', 'Preview', 'HistoryViewerCompareWarning'],
+  (ListComponent, ToolbarComponent, PreviewComponent, CompareWarningComponent) => ({
     ListComponent,
     ToolbarComponent,
     PreviewComponent,
     CompareWarningComponent,
   }),
-  ({ version }, context) =>
-    `${context}.HistoryViewerVersionDetail.${version.Version}`,
+  ({ version }, context) => `${context}.HistoryViewerVersionDetail.${version.Version}`,
 )(MemoizedHistoryViewerVersionDetail);

@@ -129,9 +129,7 @@ const HistoryViewer = ({
       return currentVersion;
     }
     // Look for one in the list of available versions
-    const latestDraftVersion = versions.filter(
-      (version) => version.latestDraftVersion === true,
-    );
+    const latestDraftVersion = versions.filter((version) => version.latestDraftVersion === true);
     if (latestDraftVersion.length) {
       return latestDraftVersion[0];
     }
@@ -192,27 +190,19 @@ const HistoryViewer = ({
       ':from': versionFrom.version || 0,
       ':to': versionTo.version || 0,
     };
-    const schemaSearch = compare
-      ? /:id|:class|:from|:to/g
-      : /:id|:class|:version/g;
-    const schemaReplacements = compare
-      ? schemaCompareReplacements
-      : schemaVersionReplacements;
+    const schemaSearch = compare ? /:id|:class|:from|:to/g : /:id|:class|:version/g;
+    const schemaReplacements = compare ? schemaCompareReplacements : schemaVersionReplacements;
 
     const version = compare ? versionFrom : currentVersion;
     const latestVersion = getLatestVersion();
 
     const props = {
       // comparison shows two versions as one, so by nature cannot be a single 'latest' version.
-      isLatestVersion:
-        !compare && latestVersion && latestVersion.version === version.version,
+      isLatestVersion: !compare && latestVersion && latestVersion.version === version.version,
       isPreviewable,
       isRevertable,
       recordId,
-      schemaUrl: schemaUrl.replace(
-        schemaSearch,
-        (match) => schemaReplacements[match],
-      ),
+      schemaUrl: schemaUrl.replace(schemaSearch, (match) => schemaReplacements[match]),
       version,
       compare,
       compareModeAvailable: compareModeAvailable(),
@@ -221,10 +211,7 @@ const HistoryViewer = ({
       onAfterRevert: handleAfterRevert,
     };
     return (
-      <ResizeAware
-        className={getContainerClasses()}
-        onResize={({ width }) => onResize(width)}
-      >
+      <ResizeAware className={getContainerClasses()} onResize={({ width }) => onResize(width)}>
         <VersionDetailComponent {...props} />
       </ResizeAware>
     );
@@ -244,10 +231,9 @@ const HistoryViewer = ({
       maxItemsPerPage: limit,
       currentPage: page,
       onChangePage: handleSetPage,
-      title: i18n.inject(
-        i18n._t('HistoryViewer.NAME_HISTORY', '{name} history'),
-        { name: recordClassSingularName },
-      ),
+      title: i18n.inject(i18n._t('HistoryViewer.NAME_HISTORY', '{name} history'), {
+        name: recordClassSingularName,
+      }),
     };
     return <Paginator {...paginatorProps} />;
   };
@@ -269,12 +255,7 @@ const HistoryViewer = ({
       'history-viewer__table',
       'history-viewer__table--comparison-selected',
     );
-    return (
-      <ListComponent
-        versions={[versionFrom]}
-        extraClass={selectionListClasses}
-      />
-    );
+    return <ListComponent versions={[versionFrom]} extraClass={selectionListClasses} />;
   };
 
   /**
@@ -288,11 +269,7 @@ const HistoryViewer = ({
       <div className={getContainerClasses()}>
         <CompareWarningComponent />
 
-        <div
-          className={
-            isInGridField ? '' : 'panel panel--padded panel--scrollable'
-          }
-        >
+        <div className={isInGridField ? '' : 'panel panel--padded panel--scrollable'}>
           {renderComparisonSelectionList()}
           <ListComponent
             versions={versions}
@@ -345,9 +322,7 @@ const HistoryViewer = ({
    */
   useEffect(() => {
     if (graphQLErrors.length) {
-      toastActions.error(
-        i18n._t('Admin.UNKNOWN_ERROR', 'An unknown error has occurred.'),
-      );
+      toastActions.error(i18n._t('Admin.UNKNOWN_ERROR', 'An unknown error has occurred.'));
     }
   }, [graphQLErrors.length]);
 
@@ -407,8 +382,7 @@ HistoryViewer.propTypes = {
 };
 
 function mapStateToProps(state) {
-  const { currentPage, currentVersion, compare } =
-    state.versionedAdmin.historyViewer;
+  const { currentPage, currentVersion, compare } = state.versionedAdmin.historyViewer;
 
   const { activeState } = state.viewMode;
 
@@ -446,11 +420,7 @@ export default compose(
   connect(mapStateToProps, mapDispatchToProps),
   historyViewerConfig,
   inject(
-    [
-      'HistoryViewerVersionList',
-      'HistoryViewerVersionDetail',
-      'HistoryViewerCompareWarning',
-    ],
+    ['HistoryViewerVersionList', 'HistoryViewerVersionDetail', 'HistoryViewerCompareWarning'],
     (ListComponent, VersionDetailComponent, CompareWarningComponent) => ({
       ListComponent,
       VersionDetailComponent,

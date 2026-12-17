@@ -23,11 +23,7 @@ function makeProps(obj = {}) {
     onSelect: () => null,
     StateComponent: () => <div data-testid="test-state" />,
     FormActionComponent: ({ onClick, extraClass }) => (
-      <div
-        data-testid="test-form-action"
-        onClick={onClick}
-        data-extraclass={extraClass}
-      />
+      <div data-testid="test-form-action" onClick={onClick} data-extraclass={extraClass} />
     ),
     ...obj,
   };
@@ -51,9 +47,7 @@ test('HistoryViewerVersion calls onCompareMode to dispatch an action as the resu
 test('HistoryViewerVersion getAuthor() returns the author name when unpublished', async () => {
   const { container } = render(<HistoryViewerVersion {...makeProps()} />);
   await screen.findByText('Already selected');
-  expect(container.querySelector('.history-viewer__author').textContent).toBe(
-    'John Smith',
-  );
+  expect(container.querySelector('.history-viewer__author').textContent).toBe('John Smith');
 });
 
 test('HistoryViewerVersion getAuthor() returns the publisher name when published', async () => {
@@ -68,9 +62,7 @@ test('HistoryViewerVersion getAuthor() returns the publisher name when published
     />,
   );
   await screen.findByText('Already selected');
-  expect(container.querySelector('.history-viewer__author').textContent).toBe(
-    'Sarah Smith',
-  );
+  expect(container.querySelector('.history-viewer__author').textContent).toBe('Sarah Smith');
 });
 
 test('HistoryViewerVersion handleClick() does nothing on row click when the clear button is shown', async () => {
@@ -136,9 +128,7 @@ test('HistoryViewerVersion render() renders the close button in the version deta
   const { container } = render(<HistoryViewerVersion {...makeProps()} />);
   await screen.findByText('Already selected');
   expect(
-    container.querySelectorAll(
-      '[data-extraclass="history-viewer__close-button"',
-    ),
+    container.querySelectorAll('[data-extraclass="history-viewer__close-button"'),
   ).toHaveLength(1);
 });
 
@@ -146,9 +136,7 @@ test('HistoryViewerVersion render() renders the close button in the version deta
   const { container } = render(<HistoryViewerVersion {...makeProps()} />);
   await screen.findByText('Already selected');
   expect(
-    container.querySelectorAll(
-      '[data-extraclass="history-viewer__compare-button"',
-    ),
+    container.querySelectorAll('[data-extraclass="history-viewer__compare-button"'),
   ).toHaveLength(1);
 });
 
@@ -162,9 +150,7 @@ test('HistoryViewerVersion handleClose() return back to list view when closing v
     />,
   );
   await screen.findByText('Already selected');
-  fireEvent.click(
-    container.querySelector('[data-extraclass="history-viewer__close-button"'),
-  );
+  fireEvent.click(container.querySelector('[data-extraclass="history-viewer__close-button"'));
   expect(onSelect).toBeCalled();
 });
 
@@ -184,9 +170,7 @@ test('HistoryViewerVersion handleClose() deselect version when closing version i
     />,
   );
   await screen.findByText('Already selected');
-  fireEvent.click(
-    container.querySelector('[data-extraclass="history-viewer__close-button"'),
-  );
+  fireEvent.click(container.querySelector('[data-extraclass="history-viewer__close-button"'));
   expect(onSelect).toBeCalled();
   expect(onCompareMode).not.toBeCalled();
 });
@@ -201,9 +185,7 @@ test('HistoryViewerVersion does not render compare button when compareModeAvaila
     />,
   );
   expect(
-    container.querySelectorAll(
-      '[data-extraclass="history-viewer__compare-button"',
-    ),
+    container.querySelectorAll('[data-extraclass="history-viewer__compare-button"'),
   ).toHaveLength(0);
 });
 
@@ -220,9 +202,7 @@ test('HistoryViewerVersion does not render compare button when compare mode is a
     />,
   );
   expect(
-    container.querySelectorAll(
-      '[data-extraclass="history-viewer__compare-button"',
-    ),
+    container.querySelectorAll('[data-extraclass="history-viewer__compare-button"'),
   ).toHaveLength(0);
 });
 
@@ -236,9 +216,7 @@ test('HistoryViewerVersion does not render clear button or selected message when
   );
   expect(screen.queryByText('Already selected')).toBeNull();
   expect(
-    container.querySelectorAll(
-      '[data-extraclass="history-viewer__close-button"',
-    ),
+    container.querySelectorAll('[data-extraclass="history-viewer__close-button"'),
   ).toHaveLength(0);
 });
 
@@ -271,9 +249,7 @@ test('HistoryViewerVersion getAuthor() returns empty string when member has no n
     />,
   );
   await screen.findByText('Already selected');
-  expect(container.querySelector('.history-viewer__author').textContent).toBe(
-    ' ',
-  );
+  expect(container.querySelector('.history-viewer__author').textContent).toBe(' ');
 });
 
 test('HistoryViewerVersion getAuthor() returns only firstName when surname is missing', async () => {
@@ -291,9 +267,7 @@ test('HistoryViewerVersion getAuthor() returns only firstName when surname is mi
     />,
   );
   await screen.findByText('Already selected');
-  expect(container.querySelector('.history-viewer__author').textContent).toBe(
-    'Jane ',
-  );
+  expect(container.querySelector('.history-viewer__author').textContent).toBe('Jane ');
 });
 
 test('HistoryViewerVersion calls handleKeyUp when Enter key is pressed', async () => {
@@ -328,9 +302,7 @@ test('HistoryViewerVersion does not call handleClick when non-Enter key is press
 
 test('HistoryViewerVersion renders version number correctly', async () => {
   const { container } = render(<HistoryViewerVersion {...makeProps()} />);
-  expect(
-    container.querySelector('.history-viewer__version-no').textContent,
-  ).toBe('3');
+  expect(container.querySelector('.history-viewer__version-no').textContent).toBe('3');
 });
 
 test('HistoryViewerVersion applies correct className when isActive is true', async () => {
@@ -369,9 +341,7 @@ test('HistoryViewerVersion applies comparison-selected className when in compare
     />,
   );
   const row = container.querySelector('.history-viewer__row');
-  expect(
-    row.classList.contains('history-viewer__row--comparison-selected'),
-  ).toBe(true);
+  expect(row.classList.contains('history-viewer__row--comparison-selected')).toBe(true);
 });
 
 test('HistoryViewerVersion applies comparison-selected className when in compare mode with versionFrom and versionTo', async () => {
@@ -387,9 +357,7 @@ test('HistoryViewerVersion applies comparison-selected className when in compare
     />,
   );
   const row = container.querySelector('.history-viewer__row');
-  expect(
-    row.classList.contains('history-viewer__row--comparison-selected'),
-  ).toBe(true);
+  expect(row.classList.contains('history-viewer__row--comparison-selected')).toBe(true);
 });
 
 test('HistoryViewerVersion applies extraClass when provided as string', async () => {
@@ -478,8 +446,6 @@ test('HistoryViewerVersion handleClose passes correct arguments to onSelect', as
     />,
   );
   await screen.findByText('Already selected');
-  fireEvent.click(
-    container.querySelector('[data-extraclass="history-viewer__close-button"'),
-  );
+  fireEvent.click(container.querySelector('[data-extraclass="history-viewer__close-button"'));
   expect(onSelect).toHaveBeenCalledWith(0, compareObj);
 });

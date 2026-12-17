@@ -52,8 +52,7 @@ const HistoryViewerVersion = ({
     const defaultClasses = {
       'history-viewer__row': true,
       'history-viewer__row--current': isActive,
-      'history-viewer__row--comparison-selected':
-        compare && !(compareFrom && compareTo),
+      'history-viewer__row--comparison-selected': compare && !(compareFrom && compareTo),
     };
     return classNames(defaultClasses, extraClass);
   };
@@ -185,10 +184,7 @@ const HistoryViewerVersion = ({
     );
   };
 
-  const rowTitle = i18n._t(
-    'HistoryViewerVersion.GO_TO_VERSION',
-    'Go to version {version}',
-  );
+  const rowTitle = i18n._t('HistoryViewerVersion.GO_TO_VERSION', 'Go to version {version}');
 
   return (
     <li className={getClassNames()} role="row">
@@ -214,11 +210,7 @@ const HistoryViewerVersion = ({
 };
 
 HistoryViewerVersion.propTypes = {
-  extraClass: PropTypes.oneOfType([
-    PropTypes.string,
-    PropTypes.array,
-    PropTypes.object,
-  ]),
+  extraClass: PropTypes.oneOfType([PropTypes.string, PropTypes.array, PropTypes.object]),
   version: versionType,
   isActive: PropTypes.bool,
   onSelect: PropTypes.func,

@@ -19,8 +19,7 @@ jest.mock('lib/Backend', () => ({
     }),
 }));
 
-const sectionConfigKey =
-  'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
+const sectionConfigKey = 'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
 window.ss.config = {
   SecurityID: 1234567890,
   sections: [
@@ -61,9 +60,7 @@ function createJsonError(message) {
 
 function makeProps(obj = {}) {
   return {
-    FormActionComponent: ({ onClick }) => (
-      <div className="test-form-action" onClick={onClick} />
-    ),
+    FormActionComponent: ({ onClick }) => <div className="test-form-action" onClick={onClick} />,
     ViewModeComponent: () => <div className="test-view-mode" />,
     recordId: 123,
     versionId: 234,

@@ -38,22 +38,14 @@ test('HistoryViewerVersionList applies extraClass to the table', () => {
 });
 
 test('HistoryViewerVersionList applies headerless class when showHeader is false', () => {
-  const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ showHeader: false })} />,
-  );
-  expect(
-    container.querySelector('ul.history-viewer__table--headerless'),
-  ).not.toBeNull();
+  const { container } = render(<HistoryViewerVersionList {...makeProps({ showHeader: false })} />);
+  expect(container.querySelector('ul.history-viewer__table--headerless')).not.toBeNull();
 });
 
 test('HistoryViewerVersionList does not apply headerless class when showHeader is true', () => {
-  const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ showHeader: true })} />,
-  );
+  const { container } = render(<HistoryViewerVersionList {...makeProps({ showHeader: true })} />);
   const ul = container.querySelector('ul');
-  expect(ul.classList.contains('history-viewer__table--headerless')).toBe(
-    false,
-  );
+  expect(ul.classList.contains('history-viewer__table--headerless')).toBe(false);
 });
 
 test('HistoryViewerVersionList renders HeadingComponent when showHeader is true', () => {
@@ -168,11 +160,7 @@ test('HistoryViewerVersionList marks versionFrom as active in compare mode', () 
   const VersionComponent = jest.fn(() => <div />);
   const versionFrom = { version: 1, draft: false, published: true };
   const versionTo = { version: 3, draft: false, published: true };
-  const versions = [
-    versionFrom,
-    { version: 2, draft: false, published: true },
-    versionTo,
-  ];
+  const versions = [versionFrom, { version: 2, draft: false, published: true }, versionTo];
   const compare = { versionFrom, versionTo };
   render(
     <HistoryViewerVersionList
@@ -192,11 +180,7 @@ test('HistoryViewerVersionList marks versionTo as active in compare mode', () =>
   const VersionComponent = jest.fn(() => <div />);
   const versionFrom = { version: 1, draft: false, published: true };
   const versionTo = { version: 3, draft: false, published: true };
-  const versions = [
-    versionFrom,
-    { version: 2, draft: false, published: true },
-    versionTo,
-  ];
+  const versions = [versionFrom, { version: 2, draft: false, published: true }, versionTo];
   const compare = { versionFrom, versionTo };
   render(
     <HistoryViewerVersionList
@@ -274,9 +258,7 @@ test('HistoryViewerVersionList passes message data to FormAlertComponent', () =>
 });
 
 test('HistoryViewerVersionList does not render messages container when no messages', () => {
-  const { container } = render(
-    <HistoryViewerVersionList {...makeProps({ messages: [] })} />,
-  );
+  const { container } = render(<HistoryViewerVersionList {...makeProps({ messages: [] })} />);
   expect(container.querySelector('.history-viewer__messages')).toBeNull();
 });
 
@@ -304,9 +286,7 @@ test('HistoryViewerVersionList passes compare and compareModeAvailable to Versio
 });
 
 test('HistoryViewerVersionList uses version number as key', () => {
-  const VersionComponent = ({ version }) => (
-    <div key={version.version}>{version.version}</div>
-  );
+  const VersionComponent = ({ version }) => <div key={version.version}>{version.version}</div>;
   const versions = [
     { version: 1, draft: false, published: true },
     { version: 5, draft: false, published: true },

@@ -220,8 +220,7 @@ test('HistoryViewerVersionDetail passes correct versions array in normal mode', 
       })}
     />,
   );
-  const lastCall =
-    mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
+  const lastCall = mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
   expect(lastCall.versions.length).toBe(1);
   expect(lastCall.versions[0].version).toBe(5);
 });
@@ -249,8 +248,7 @@ test('HistoryViewerVersionDetail passes both versions in compare mode', async ()
       })}
     />,
   );
-  const lastCall =
-    mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
+  const lastCall = mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
   expect(lastCall.versions.length).toBe(2);
   expect(lastCall.versions[0].version).toBe(3);
   expect(lastCall.versions[1].version).toBe(1);
@@ -266,8 +264,7 @@ test('HistoryViewerVersionDetail passes compareModeAvailable to ListComponent', 
       })}
     />,
   );
-  const lastCall =
-    mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
+  const lastCall = mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
   expect(lastCall.compareModeAvailable).toBe(true);
 });
 
@@ -294,8 +291,7 @@ test('HistoryViewerVersionDetail applies compare class to list when in compare m
       })}
     />,
   );
-  const lastCall =
-    mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
+  const lastCall = mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
   expect(lastCall.extraClass).toContain('history-viewer__table--compare');
 });
 
@@ -308,8 +304,7 @@ test('HistoryViewerVersionDetail does not apply compare class to list in normal 
       })}
     />,
   );
-  const lastCall =
-    mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
+  const lastCall = mockListComponent.mock.calls[mockListComponent.mock.calls.length - 1][0];
   expect(lastCall.extraClass).not.toContain('history-viewer__table--compare');
 });
 
@@ -334,13 +329,9 @@ test('HistoryViewerVersionDetail applies compare class to details form when in c
       })}
     />,
   );
-  const detailsForm = container.querySelector(
-    '.history-viewer__version-detail',
-  );
+  const detailsForm = container.querySelector('.history-viewer__version-detail');
   expect(detailsForm).not.toBeNull();
-  expect(
-    detailsForm.classList.contains('history-viewer__version-detail--compare'),
-  ).toBe(true);
+  expect(detailsForm.classList.contains('history-viewer__version-detail--compare')).toBe(true);
 });
 
 test('HistoryViewerVersionDetail renders CompareWarningComponent', async () => {
@@ -358,10 +349,7 @@ test('HistoryViewerVersionDetail passes correct props to FormBuilderLoaderCompon
       })}
     />,
   );
-  const lastCall =
-    mockFormBuilderLoader.mock.calls[
-      mockFormBuilderLoader.mock.calls.length - 1
-    ][0];
+  const lastCall = mockFormBuilderLoader.mock.calls[mockFormBuilderLoader.mock.calls.length - 1][0];
   expect(lastCall.identifier).toBe('HistoryViewer.VersionDetail');
   expect(lastCall.schemaUrl).toBe('/my-schema-url');
 });
@@ -408,19 +396,13 @@ test('HistoryViewerVersionDetail passes isPreviewable to ToolbarComponent', asyn
 
 test('HistoryViewerVersionDetail renders main container with correct classes', async () => {
   const { container } = render(<HistoryViewerVersionDetail {...makeProps()} />);
-  const mainContainer = container.querySelector(
-    '.flexbox-area-grow.fill-width',
-  );
+  const mainContainer = container.querySelector('.flexbox-area-grow.fill-width');
   expect(mainContainer).not.toBeNull();
 });
 
 test('HistoryViewerVersionDetail renders preview component with correct class and itemId', async () => {
   const mockPreview = jest.fn(({ className, itemId }) => (
-    <div
-      data-testid="preview-component"
-      data-classname={className}
-      data-itemid={itemId}
-    >
+    <div data-testid="preview-component" data-classname={className} data-itemid={itemId}>
       Preview
     </div>
   ));
@@ -440,18 +422,13 @@ test('HistoryViewerVersionDetail renders preview component with correct class an
     />,
   );
   const previewComponent = await screen.findByTestId('preview-component');
-  expect(previewComponent.getAttribute('data-classname')).toContain(
-    'history-viewer__preview',
-  );
+  expect(previewComponent.getAttribute('data-classname')).toContain('history-viewer__preview');
   expect(previewComponent.getAttribute('data-itemid')).toBe('7');
 });
 
 test('HistoryViewerVersionDetail passes correct archiveDate to preview link', async () => {
   const mockPreview = jest.fn(({ itemLinks }) => (
-    <div
-      data-testid="preview-component"
-      data-archivedate={itemLinks?.preview?.Stage?.href}
-    >
+    <div data-testid="preview-component" data-archivedate={itemLinks?.preview?.Stage?.href}>
       Preview
     </div>
   ));
@@ -471,9 +448,7 @@ test('HistoryViewerVersionDetail passes correct archiveDate to preview link', as
     />,
   );
   const lastCall = mockPreview.mock.calls[mockPreview.mock.calls.length - 1][0];
-  expect(lastCall.itemLinks.preview.Stage.href).toContain(
-    'archiveDate=2023-06-15',
-  );
+  expect(lastCall.itemLinks.preview.Stage.href).toContain('archiveDate=2023-06-15');
   expect(lastCall.itemLinks.preview.Stage.type).toBe('text/html');
 });
 

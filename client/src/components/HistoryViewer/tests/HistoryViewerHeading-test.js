@@ -37,9 +37,7 @@ test('HistoryViewerHeading triggers mapDispatchToProps functions to notify and u
     />,
   );
   act(() => {
-    fireEvent.click(
-      container.querySelector('.history-viewer-heading__compare-mode-checkbox'),
-    );
+    fireEvent.click(container.querySelector('.history-viewer-heading__compare-mode-checkbox'));
   });
   expect(onCompareModeUnselect).toHaveBeenCalled();
 });
@@ -55,9 +53,7 @@ test('HistoryViewerHeading simulates change event in disabled compare mode', () 
     />,
   );
   act(() => {
-    fireEvent.click(
-      container.querySelector('.history-viewer-heading__compare-mode-checkbox'),
-    );
+    fireEvent.click(container.querySelector('.history-viewer-heading__compare-mode-checkbox'));
   });
   expect(onCompareModeSelect).toHaveBeenCalled();
 });
@@ -66,20 +62,18 @@ test('HistoryViewerHeading renders header structure with correct roles and text'
   const { container } = render(<HistoryViewerHeading {...makeProps()} />);
   const heading = container.querySelector('.history-viewer__heading');
   expect(heading.getAttribute('role')).toBe('row');
-  expect(
-    container.querySelector('.history-viewer__version-no').getAttribute('role'),
-  ).toBe('columnheader');
-  expect(
-    container
-      .querySelector('.history-viewer__version-state')
-      .getAttribute('role'),
-  ).toBe('columnheader');
-  expect(
-    container.querySelector('.history-viewer__author').getAttribute('role'),
-  ).toBe('columnheader');
-  expect(
-    container.querySelector('.history-viewer__actions').getAttribute('role'),
-  ).toBe('columnheader');
+  expect(container.querySelector('.history-viewer__version-no').getAttribute('role')).toBe(
+    'columnheader',
+  );
+  expect(container.querySelector('.history-viewer__version-state').getAttribute('role')).toBe(
+    'columnheader',
+  );
+  expect(container.querySelector('.history-viewer__author').getAttribute('role')).toBe(
+    'columnheader',
+  );
+  expect(container.querySelector('.history-viewer__actions').getAttribute('role')).toBe(
+    'columnheader',
+  );
   expect(screen.getByText('Record')).not.toBeNull();
   expect(screen.getByText('Author')).not.toBeNull();
 });
@@ -92,12 +86,8 @@ test('HistoryViewerHeading does not render dropdown when compare mode is not ava
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__actions-dropdown'),
-  ).toBeNull();
-  expect(
-    container.querySelector('.history-viewer-heading__compare-mode-checkbox'),
-  ).toBeNull();
+  expect(container.querySelector('.history-viewer__actions-dropdown')).toBeNull();
+  expect(container.querySelector('.history-viewer-heading__compare-mode-checkbox')).toBeNull();
 });
 
 test('HistoryViewerHeading renders dropdown toggle button when compare mode is available', () => {
@@ -131,9 +121,7 @@ test('HistoryViewerHeading toggles dropdown visibility when toggle button is cli
 test('HistoryViewerHeading closes dropdown when Escape key is pressed', () => {
   const { container } = render(<HistoryViewerHeading {...makeProps()} />);
   const toggleButton = container.querySelector('.btn--no-text');
-  const checkbox = container.querySelector(
-    '.history-viewer-heading__compare-mode-checkbox',
-  );
+  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
   act(() => {
     fireEvent.click(toggleButton);
     fireEvent.keyDown(checkbox, { key: 'Escape' });
@@ -149,9 +137,7 @@ test('HistoryViewerHeading checkbox renders with correct state when compare mode
       })}
     />,
   );
-  const checkbox = container.querySelector(
-    '.history-viewer-heading__compare-mode-checkbox',
-  );
+  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
   expect(checkbox.checked).toBe(true);
 });
 
@@ -163,23 +149,17 @@ test('HistoryViewerHeading checkbox renders with correct state when compare mode
       })}
     />,
   );
-  const checkbox = container.querySelector(
-    '.history-viewer-heading__compare-mode-checkbox',
-  );
+  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
   expect(checkbox.checked).toBe(false);
 });
 
 test('HistoryViewerHeading checkbox has correct accessibility attributes', () => {
   const { container } = render(<HistoryViewerHeading {...makeProps()} />);
-  const checkbox = container.querySelector(
-    '.history-viewer-heading__compare-mode-checkbox',
-  );
+  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
   expect(checkbox.getAttribute('id')).toBe('history-viewer-compare-two');
   expect(checkbox.getAttribute('type')).toBe('checkbox');
   expect(checkbox.classList.contains('no-change-track')).toBe(true);
-  const label = container.querySelector(
-    'label[for="history-viewer-compare-two"]',
-  );
+  const label = container.querySelector('label[for="history-viewer-compare-two"]');
   expect(label).not.toBeNull();
   expect(label.textContent).toBe('Compare two versions');
 });
@@ -194,9 +174,7 @@ test('HistoryViewerHeading calls onCompareModeSelect when checkbox is toggled fr
       })}
     />,
   );
-  const checkbox = container.querySelector(
-    '.history-viewer-heading__compare-mode-checkbox',
-  );
+  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
   act(() => {
     fireEvent.click(checkbox);
   });
@@ -213,9 +191,7 @@ test('HistoryViewerHeading calls onCompareModeUnselect when checkbox is toggled 
       })}
     />,
   );
-  const checkbox = container.querySelector(
-    '.history-viewer-heading__compare-mode-checkbox',
-  );
+  const checkbox = container.querySelector('.history-viewer-heading__compare-mode-checkbox');
   act(() => {
     fireEvent.click(checkbox);
   });
@@ -230,7 +206,5 @@ test('HistoryViewerHeading respects default props', () => {
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__actions-dropdown'),
-  ).not.toBeNull();
+  expect(container.querySelector('.history-viewer__actions-dropdown')).not.toBeNull();
 });

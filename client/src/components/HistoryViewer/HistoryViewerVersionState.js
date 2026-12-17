@@ -17,8 +17,7 @@ const HistoryViewerVersionState = ({
    *
    * @returns {string}
    */
-  const getClassNames = () =>
-    classnames('history-viewer__version-state', extraClass);
+  const getClassNames = () => classnames('history-viewer__version-state', extraClass);
 
   /**
    * Return the type of action that was performed when the record was saved
@@ -83,8 +82,7 @@ HistoryViewerVersionState.propTypes = {
   version: versionType,
   extraClass: PropTypes.string,
   isActive: PropTypes.bool,
-  BadgeComponent: PropTypes.oneOfType([PropTypes.node, PropTypes.func])
-    .isRequired,
+  BadgeComponent: PropTypes.oneOfType([PropTypes.node, PropTypes.func]).isRequired,
 };
 
 export { HistoryViewerVersionState as Component };

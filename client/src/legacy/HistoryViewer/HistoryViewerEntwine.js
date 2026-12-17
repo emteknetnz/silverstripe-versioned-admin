@@ -23,8 +23,7 @@ jQuery.entwine('ss', ($) => {
         // If the HistoryViewerField is instantiated via a GridFieldDetailForm, it will not
         // have this class attached (see CMSPageHistoryViewerController).
         isInGridField:
-          schemaData.data.isInGridField ||
-          !this.hasClass('history-viewer--standalone'),
+          schemaData.data.isInGridField || !this.hasClass('history-viewer--standalone'),
       };
 
       const root = createRoot(this[0]);

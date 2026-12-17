@@ -21,9 +21,7 @@ test('HistoryViewerVersionState adds extra classes to the default class', () => 
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state.foobar'),
-  ).not.toBeNull();
+  expect(container.querySelector('.history-viewer__version-state.foobar')).not.toBeNull();
 });
 
 test('HistoryViewerVersionState returns the correct state', () => {
@@ -36,9 +34,9 @@ test('HistoryViewerVersionState returns the correct state', () => {
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state').textContent,
-  ).toContain('Published');
+  expect(container.querySelector('.history-viewer__version-state').textContent).toContain(
+    'Published',
+  );
 });
 
 test('HistoryViewerVersionState returns the Unplublished state correctly', () => {
@@ -52,9 +50,9 @@ test('HistoryViewerVersionState returns the Unplublished state correctly', () =>
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state').textContent,
-  ).toContain('Unpublished');
+  expect(container.querySelector('.history-viewer__version-state').textContent).toContain(
+    'Unpublished',
+  );
 });
 
 test('HistoryViewerVersionState returns the Archived state correctly', () => {
@@ -69,9 +67,9 @@ test('HistoryViewerVersionState returns the Archived state correctly', () => {
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state').textContent,
-  ).toContain('Archived');
+  expect(container.querySelector('.history-viewer__version-state').textContent).toContain(
+    'Archived',
+  );
 });
 
 test('HistoryViewerVersionState returns the Created state correctly', () => {
@@ -84,9 +82,9 @@ test('HistoryViewerVersionState returns the Created state correctly', () => {
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state').textContent,
-  ).toContain('Created');
+  expect(container.querySelector('.history-viewer__version-state').textContent).toContain(
+    'Created',
+  );
 });
 
 test('HistoryViewerVersionState defaults to "Modified" if not defined', () => {
@@ -97,9 +95,7 @@ test('HistoryViewerVersionState defaults to "Modified" if not defined', () => {
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state').textContent,
-  ).toContain('Saved');
+  expect(container.querySelector('.history-viewer__version-state').textContent).toContain('Saved');
 });
 
 test('HistoryViewerVersionState returns a formatted date', () => {
@@ -112,10 +108,9 @@ test('HistoryViewerVersionState returns a formatted date', () => {
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state .text-muted')
-      .textContent,
-  ).toBe('05/03/2018 5:12 PM');
+  expect(container.querySelector('.history-viewer__version-state .text-muted').textContent).toBe(
+    '05/03/2018 5:12 PM',
+  );
 });
 
 test('HistoryViewerVersionState returns a badge when the version is live', () => {
@@ -262,9 +257,7 @@ test('HistoryViewerVersionState returns Saved state for published=false with no 
       })}
     />,
   );
-  expect(
-    container.querySelector('.history-viewer__version-state').textContent,
-  ).toContain('Saved');
+  expect(container.querySelector('.history-viewer__version-state').textContent).toContain('Saved');
 });
 
 test('HistoryViewerVersionState handles version with both publisher and author data', () => {

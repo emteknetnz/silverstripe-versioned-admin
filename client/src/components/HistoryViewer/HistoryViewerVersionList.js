@@ -52,10 +52,8 @@ const HistoryViewerVersionList = ({
    */
   const isVersionActive = (version) => {
     const { versionFrom, versionTo } = compare;
-    const isCurrent =
-      currentVersion && currentVersion.version === version.version;
-    const isCompareFrom =
-      versionFrom && versionFrom.version === version.version;
+    const isCurrent = currentVersion && currentVersion.version === version.version;
+    const isCompareFrom = versionFrom && versionFrom.version === version.version;
     const isCompareTo = versionTo && versionTo.version === version.version;
     // `|| false` is used to convert falsy values like undefined to a proper boolean false
     return (!compare && isCurrent) || isCompareFrom || isCompareTo || false;
@@ -117,11 +115,7 @@ const HistoryViewerVersionList = ({
 };
 
 HistoryViewerVersionList.propTypes = {
-  extraClass: PropTypes.oneOfType([
-    PropTypes.string,
-    PropTypes.array,
-    PropTypes.object,
-  ]),
+  extraClass: PropTypes.oneOfType([PropTypes.string, PropTypes.array, PropTypes.object]),
   showHeader: PropTypes.bool,
   FormAlertComponent: PropTypes.elementType.isRequired,
   HeadingComponent: PropTypes.elementType.isRequired,
@@ -133,8 +127,7 @@ HistoryViewerVersionList.propTypes = {
 };
 
 function mapStateToProps(state) {
-  const { messages, compare, currentVersion } =
-    state.versionedAdmin.historyViewer;
+  const { messages, compare, currentVersion } = state.versionedAdmin.historyViewer;
   return {
     messages,
     compare,

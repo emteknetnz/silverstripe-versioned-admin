@@ -31,9 +31,7 @@ test('HistoryViewerCompareWarning does not render when isCompare is false', () =
 });
 
 test('HistoryViewerCompareWarning renders when isCompare is true', () => {
-  const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
-  );
+  const { container } = render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
   const notice = container.querySelector('.history-viewer__compare-notice');
   expect(notice).not.toBeNull();
   expect(notice.classList.contains('alert')).toBe(true);
@@ -42,25 +40,19 @@ test('HistoryViewerCompareWarning renders when isCompare is true', () => {
 
 test('HistoryViewerCompareWarning displays correct compare mode text', () => {
   render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
-  expect(
-    screen.getByText((content) => content.includes('Compare mode')),
-  ).not.toBeNull();
+  expect(screen.getByText((content) => content.includes('Compare mode'))).not.toBeNull();
   expect(screen.getByText('Select two versions')).not.toBeNull();
 });
 
 test('HistoryViewerCompareWarning displays message with strong tag', () => {
-  const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
-  );
+  const { container } = render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
   const strongElement = container.querySelector('.notice-message strong');
   expect(strongElement).not.toBeNull();
   expect(strongElement.textContent).toContain('Compare mode');
 });
 
 test('HistoryViewerCompareWarning renders dismiss button with correct classes', () => {
-  const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
-  );
+  const { container } = render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
   const dismissButton = container.querySelector('.dismiss-button');
   expect(dismissButton).not.toBeNull();
   expect(dismissButton.classList.contains('btn')).toBe(true);
@@ -73,9 +65,7 @@ test('HistoryViewerCompareWarning renders dismiss button with exit text', () => 
 });
 
 test('HistoryViewerCompareWarning renders cancel icon with aria-hidden', () => {
-  const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
-  );
+  const { container } = render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
   const icon = container.querySelector('.font-icon-cancel');
   expect(icon).not.toBeNull();
   expect(icon.getAttribute('aria-hidden')).toBe('true');
@@ -112,9 +102,7 @@ test('HistoryViewerCompareWarning button click does not call onDismissCompare wh
 });
 
 test('HistoryViewerCompareWarning renders with correct DOM structure', () => {
-  const { container } = render(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />,
-  );
+  const { container } = render(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
   const notice = container.querySelector('.history-viewer__compare-notice');
   const message = notice.querySelector('.notice-message');
   const button = notice.querySelector('.dismiss-button');
@@ -129,12 +117,8 @@ test('HistoryViewerCompareWarning can switch between compare modes', () => {
   );
   expect(container.firstChild).toBeNull();
   rerender(<HistoryViewerCompareWarning {...makeProps({ isCompare: true })} />);
-  expect(
-    container.querySelector('.history-viewer__compare-notice'),
-  ).not.toBeNull();
-  rerender(
-    <HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />,
-  );
+  expect(container.querySelector('.history-viewer__compare-notice')).not.toBeNull();
+  rerender(<HistoryViewerCompareWarning {...makeProps({ isCompare: false })} />);
   expect(container.firstChild).toBeNull();
 });
 

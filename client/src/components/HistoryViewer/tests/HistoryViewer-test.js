@@ -15,10 +15,7 @@ beforeAll(() => {
       .map((arg) => (typeof arg === 'string' ? arg : arg?.toString?.() || ''))
       .join(' ');
     // Only suppress if message contains "Invalid prop" OR "Failed prop type"
-    if (
-      fullMessage.includes('Invalid prop') ||
-      fullMessage.includes('Failed prop type')
-    ) {
+    if (fullMessage.includes('Invalid prop') || fullMessage.includes('Failed prop type')) {
       return;
     }
     originalError(...args);
@@ -72,8 +69,7 @@ function makeEndpointJson() {
   };
 }
 
-const sectionConfigKey =
-  'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
+const sectionConfigKey = 'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
 window.ss.config = {
   SecurityID: 1234567890,
   sections: [
@@ -113,19 +109,11 @@ function makeProps(obj = {}) {
     ListComponent: ({ versions }) => (
       <div data-testid="test-list">
         {versions.map((version) => (
-          <div
-            data-testid="test-version"
-            data-id={version.version}
-            key={version.version}
-          />
+          <div data-testid="test-version" data-id={version.version} key={version.version} />
         ))}
       </div>
     ),
-    VersionDetailComponent: ({
-      isLatestVersion,
-      version,
-      compareModeAvailable,
-    }) => (
+    VersionDetailComponent: ({ isLatestVersion, version, compareModeAvailable }) => (
       <div
         data-testid="test-version-detail"
         data-islatestversion={isLatestVersion}
@@ -220,9 +208,7 @@ test('HistoryViewer shows a loading state while loading results', async () => {
       })}
     />,
   );
-  expect(
-    container.querySelectorAll('.cms-content-loading-spinner'),
-  ).toHaveLength(1);
+  expect(container.querySelectorAll('.cms-content-loading-spinner')).toHaveLength(1);
 });
 
 test('HistoryViewer should handle next button being clicked', async () => {
@@ -450,9 +436,7 @@ test('HistoryViewer renders comparison selection list when versionFrom is set', 
   );
   resolveBackend(makeEndpointJson());
   await screen.findAllByTestId('test-list');
-  const comparisonList = container.querySelector(
-    '.history-viewer__table--comparison-selected',
-  );
+  const comparisonList = container.querySelector('.history-viewer__table--comparison-selected');
   expect(comparisonList).not.toBeNull();
 });
 
@@ -469,9 +453,7 @@ test('HistoryViewer does not render comparison selection list when versionFrom i
   );
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-version-detail');
-  const comparisonList = container.querySelector(
-    '.history-viewer__table--comparison-selected',
-  );
+  const comparisonList = container.querySelector('.history-viewer__table--comparison-selected');
   expect(comparisonList).toBeNull();
 });
 
@@ -551,9 +533,7 @@ test('HistoryViewer applies compare mode class when compare is enabled', async (
   resolveBackend(makeEndpointJson());
   await screen.findByTestId('test-version-detail');
   const historyViewer = container.querySelector('.history-viewer');
-  expect(historyViewer.classList.contains('history-viewer__compare-mode')).toBe(
-    true,
-  );
+  expect(historyViewer.classList.contains('history-viewer__compare-mode')).toBe(true);
 });
 
 test('HistoryViewer retrieves and uses correct schema URL replacements for version detail', async () => {
@@ -575,9 +555,7 @@ test('HistoryViewer retrieves and uses correct schema URL replacements for versi
   );
   resolveBackend(makeEndpointJson());
   const detailComponent = await screen.findByTestId('version-detail');
-  expect(detailComponent.getAttribute('data-schema-url')).toBe(
-    '/admin/schema/TestClass/123/14',
-  );
+  expect(detailComponent.getAttribute('data-schema-url')).toBe('/admin/schema/TestClass/123/14');
 });
 
 test('HistoryViewer shows compare warning component in list view', async () => {
@@ -668,9 +646,7 @@ test('HistoryViewer handles isListView correctly with partial compare mode', asy
 });
 
 test('HistoryViewer passes onAfterRevert callback to VersionDetailComponent', async () => {
-  const VersionDetailComponent = jest.fn(() => (
-    <div data-testid="version-detail" />
-  ));
+  const VersionDetailComponent = jest.fn(() => <div data-testid="version-detail" />);
   render(
     <HistoryViewer
       {...makeProps({

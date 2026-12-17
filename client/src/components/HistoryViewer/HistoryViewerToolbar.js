@@ -59,10 +59,7 @@ const HistoryViewerToolbar = ({
 
   let revertButtonTitle = '';
   if (isReverting) {
-    revertButtonTitle = i18n._t(
-      'HistoryViewerToolbar.REVERT_IN_PROGRESS',
-      'Revert in progress...',
-    );
+    revertButtonTitle = i18n._t('HistoryViewerToolbar.REVERT_IN_PROGRESS', 'Revert in progress...');
   } else if (isLatestVersion) {
     revertButtonTitle = i18n._t(
       'HistoryViewerToolbar.REVERT_UNAVAILABLE',
@@ -86,15 +83,10 @@ const HistoryViewerToolbar = ({
             }}
             disabled={isLatestVersion || isReverting || forceDisabled}
             loading={isReverting}
-            title={i18n._t(
-              'HistoryViewerToolbar.REVERT_TO_VERSION',
-              'Revert to this version',
-            )}
+            title={i18n._t('HistoryViewerToolbar.REVERT_TO_VERSION', 'Revert to this version')}
           />
         )}
-        {isPreviewable && (
-          <ViewModeComponent id="history-viewer-edit-mode" area="edit" />
-        )}
+        {isPreviewable && <ViewModeComponent id="history-viewer-edit-mode" area="edit" />}
       </div>
     </div>
   );
@@ -122,10 +114,7 @@ function mapDispatchToProps(dispatch) {
       dispatch(
         addMessage(
           i18n.sprintf(
-            i18n._t(
-              'HistoryViewerToolbar.REVERTED_MESSAGE',
-              'Successfully reverted to version %s',
-            ),
+            i18n._t('HistoryViewerToolbar.REVERTED_MESSAGE', 'Successfully reverted to version %s'),
             versionId,
           ),
         ),

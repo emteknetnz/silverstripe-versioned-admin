@@ -6,21 +6,14 @@ import injectorContext from 'lib/dependency-injection/injectorContext';
 import historyViewerConfig from '../HistoryViewerConfig';
 
 const mockHistoryViewer = jest.fn((props) => {
-  const {
-    config,
-    schemaUrl,
-    HistoryViewer: HistoryViewerProp,
-    ...otherProps
-  } = props;
+  const { config, schemaUrl, HistoryViewer: HistoryViewerProp, ...otherProps } = props;
   return (
     <div
       data-testid="history-viewer"
       data-config={JSON.stringify(config)}
       data-schema-url={schemaUrl}
       data-props={JSON.stringify(otherProps)}
-      data-history-viewer={
-        typeof HistoryViewerProp === 'function' ? 'exists' : 'missing'
-      }
+      data-history-viewer={typeof HistoryViewerProp === 'function' ? 'exists' : 'missing'}
     />
   );
 });
@@ -78,8 +71,7 @@ function makeProps(obj = {}) {
 }
 
 function setupWindowConfig() {
-  const sectionKey =
-    'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
+  const sectionKey = 'SilverStripe\\VersionedAdmin\\Controllers\\HistoryViewerController';
   window.ss = window.ss || {};
   window.ss.config = {
     SecurityID: 1234567890,
@@ -256,10 +248,8 @@ test('HistoryViewerConfig returns a component that can be used as a React compon
 });
 
 test('HistoryViewerConfig handles different schema URLs from config', () => {
-  window.ss.config.sections[0].form.versionForm.schemaUrl =
-    '/custom/schema/version/path';
-  window.ss.config.sections[0].form.compareForm.schemaUrl =
-    '/custom/schema/compare/path';
+  window.ss.config.sections[0].form.versionForm.schemaUrl = '/custom/schema/version/path';
+  window.ss.config.sections[0].form.compareForm.schemaUrl = '/custom/schema/compare/path';
   const ConfiguredComponent = historyViewerConfig(mockHistoryViewer);
   const WrappedComponent = provideTestInjector(ConfiguredComponent);
   render(<WrappedComponent {...makeProps({ compare: false })} />);
@@ -269,8 +259,7 @@ test('HistoryViewerConfig handles different schema URLs from config', () => {
 });
 
 test('HistoryViewerConfig with compare enabled uses compareForm schemaUrl', () => {
-  window.ss.config.sections[0].form.compareForm.schemaUrl =
-    '/different/compare/schema';
+  window.ss.config.sections[0].form.compareForm.schemaUrl = '/different/compare/schema';
   const ConfiguredComponent = historyViewerConfig(mockHistoryViewer);
   const WrappedComponent = provideTestInjector(ConfiguredComponent);
   render(<WrappedComponent {...makeProps({ compare: true })} />);
