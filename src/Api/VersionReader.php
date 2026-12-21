@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace SilverStripe\VersionedAdmin\Api;
 
 use SilverStripe\Admin\Api\ApiContext;
+use SilverStripe\Admin\Api\ApiController;
 use SilverStripe\Admin\Api\ApiException;
-use SilverStripe\Admin\Api\ServedSchemaFactory;
+use SilverStripe\Admin\Api\Forms\ServedSchemaFactory;
 use SilverStripe\Admin\Api\SubResourceItemHandler;
 use SilverStripe\Control\HTTPRequest;
-use SilverStripe\Control\RequestHandler;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormField;
 use SilverStripe\ORM\DataObject;
@@ -34,7 +34,7 @@ class VersionReader implements SubResourceItemHandler
         HTTPRequest $request,
         ApiContext $context,
         string $item,
-        RequestHandler $controller
+        ApiController $controller
     ): array {
         // Old drafts show content that a reader never saw
         if (!$context->canEdit()) {

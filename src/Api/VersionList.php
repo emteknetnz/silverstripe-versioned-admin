@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace SilverStripe\VersionedAdmin\Api;
 
 use SilverStripe\Admin\Api\ApiContext;
+use SilverStripe\Admin\Api\ApiController;
 use SilverStripe\Admin\Api\ApiException;
-use SilverStripe\Admin\Api\RecordLister;
+use SilverStripe\Admin\Api\Records\RecordLister;
 use SilverStripe\Admin\Api\SubResourceListHandler;
 use SilverStripe\Control\HTTPRequest;
-use SilverStripe\Control\RequestHandler;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Member;
 use SilverStripe\Versioned\Versioned;
@@ -27,7 +27,7 @@ class VersionList implements SubResourceListHandler
     /**
      * @return array{items: array, total: int, limit: int, offset: int}
      */
-    public function listSubResource(HTTPRequest $request, ApiContext $context, RequestHandler $controller): array
+    public function listSubResource(HTTPRequest $request, ApiContext $context, ApiController $controller): array
     {
         // Old drafts show content that a reader never saw, and a live stage request has no draft to compare
         if (!$context->canEdit()) {

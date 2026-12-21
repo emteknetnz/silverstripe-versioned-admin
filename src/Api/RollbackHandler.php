@@ -6,21 +6,23 @@ namespace SilverStripe\VersionedAdmin\Api;
 
 use SilverStripe\Admin\Api\ApiContext;
 use SilverStripe\Admin\Api\ApiException;
-use SilverStripe\Admin\Api\ApiFieldNames;
-use SilverStripe\Admin\Api\ServedFormFactory;
+use SilverStripe\Admin\Api\Records\ApiKeyMapper;
+use SilverStripe\Admin\Api\Operations\RecordOperationHandler;
+use SilverStripe\Admin\Api\Records\RecordRepresenter;
+use SilverStripe\Admin\Api\Forms\ServedFormFactory;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Versioned\Versioned;
 
 /**
- * The rollback action: copies a version of the record, and of the records it owns, to the draft stage.
+ * The rollback operation: copies a version of the record, and of the records it owns, to the draft stage.
  */
-class RollbackHandler
+class RollbackHandler implements RecordOperationHandler
 {
     use Injectable;
 
-    public function handle(ApiContext $context, array $data): mixed
+    public function handle(ApiContext $context, array $data): array
     {
         foreach (array_keys($data) as $key) {
             if ($key !== 'version') {
@@ -60,7 +62,7 @@ class RollbackHandler
             );
         }
         $record->rollbackRecursive($version);
-        return null;
+        return RecordRepresenter::singleton()->representWritten($context);
     }
 
     /**
@@ -76,7 +78,7 @@ class RollbackHandler
                 ApiContext::create($context->getMember(), $entry, $record, false, $variant),
                 Controller::curr()
             );
-            $map = ApiFieldNames::singleton()->map($form);
+            $map = ApiKeyMapper::singleton()->map($form);
             foreach ($form->Fields()->dataFields() as $field) {
                 $name = preg_replace('/\[\]$/', '', $field->getName());
                 if (isset($map[$name]) && ($field->isReadonly() || $field->isDisabled())) {

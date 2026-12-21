@@ -32,7 +32,7 @@ class RollbackTest extends PageApiTestCase
         $page->publishRecursive();
         $first = $this->firstVersionOf($page);
         $this->actAs('administrator');
-        $response = $this->sendAction($page, 'rollback', ['version' => $first]);
+        $response = $this->sendOperation($page, 'rollback', ['version' => $first]);
         $this->assertStatus(200, $response);
         $body = $this->decode($response);
         $this->assertSame('First', $body['Title']);
@@ -92,7 +92,7 @@ class RollbackTest extends PageApiTestCase
             $body = ['version' => $this->firstVersionOf($page), 'Title' => 'X'];
         }
         $this->actAs('administrator');
-        $response = $this->sendAction($page, 'rollback', $body);
+        $response = $this->sendOperation($page, 'rollback', $body);
         $this->assertStatus($status, $response);
         $errors = $this->decode($response)['errors'];
         $this->assertCount(1, $errors);
@@ -112,7 +112,7 @@ class RollbackTest extends PageApiTestCase
         $child->Title = 'Moved';
         $child->write();
         $this->actAs('administrator');
-        $response = $this->sendAction($child, 'rollback', ['version' => $first]);
+        $response = $this->sendOperation($child, 'rollback', ['version' => $first]);
         $this->assertSingleError(403, 'forbidden', $response, 'ParentID');
         $this->assertSame('0', (string) $this->storedDraft($child->ID)->ParentID);
         $this->assertSame('Moved', $this->storedDraft($child->ID)->Title);
@@ -125,7 +125,7 @@ class RollbackTest extends PageApiTestCase
         $page->CanViewType = 'LoggedInUsers';
         $page->write();
         $this->actAs('editor');
-        $response = $this->sendAction($page, 'rollback', ['version' => $first]);
+        $response = $this->sendOperation($page, 'rollback', ['version' => $first]);
         $this->assertSingleError(403, 'forbidden', $response, 'CanViewType');
         $this->assertSame('LoggedInUsers', $this->storedDraft($page->ID)->CanViewType);
     }
@@ -139,7 +139,7 @@ class RollbackTest extends PageApiTestCase
         $page->Sort = $sort + 5;
         $page->write();
         $this->actAs('administrator');
-        $response = $this->sendAction($page, 'rollback', ['version' => $first]);
+        $response = $this->sendOperation($page, 'rollback', ['version' => $first]);
         $this->assertStatus(200, $response);
         $this->assertSame('First', $this->storedDraft($page->ID)->Title);
     }
@@ -155,10 +155,12 @@ class RollbackTest extends PageApiTestCase
         $plain->write();
         $plainFirst = $this->firstVersionOf($plain);
         $this->actAs('editor');
-        $this->assertSingleError(403, 'forbidden', $this->sendAction($locked, 'rollback', ['version' => $lockedFirst]));
+        $response = $this->sendOperation($locked, 'rollback', ['version' => $lockedFirst]);
+        $this->assertSingleError(403, 'forbidden', $response);
         $this->assertSame('Locked 2', $this->storedDraft($locked->ID)->Title);
         $this->actAs('administrator');
-        $response = $this->sendAction($plain, 'rollback', ['version' => $plainFirst], 'record', false, '?stage=Live');
+        $body = ['version' => $plainFirst];
+        $response = $this->sendOperation($plain, 'rollback', $body, 'record', false, '?stage=Live');
         $this->assertSingleError(400, 'invalid_stage', $response);
         $this->assertTrue($this->decode($this->send('GET', $this->pageUrl($plain)))['meta']['can']['rollback']);
         $this->actAs('editor');

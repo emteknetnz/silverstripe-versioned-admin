@@ -13,8 +13,8 @@ After:
 Only:
   moduleexists: silverstripe/cms
 ---
-SilverStripe\Admin\Api\ActionRegistry:
-  actions:
+SilverStripe\Admin\Api\Operations\OperationRegistry:
+  operations:
     - name: rollback
       classes: [SilverStripe\CMS\Model\SiteTree]
       can: canEdit
