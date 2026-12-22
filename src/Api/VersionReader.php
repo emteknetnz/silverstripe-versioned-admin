@@ -83,7 +83,7 @@ class VersionReader implements SubResourceItemHandler
     }
 
     /**
-     * Fields with no schema type and no component cannot be shown, as in HistoryViewerController.
+     * Fields with no schema type and no component cannot be shown.
      */
     private function removeUnrenderableFields(Form $form): void
     {

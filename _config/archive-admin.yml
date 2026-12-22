@@ -1,10 +1,4 @@
 ---
-Name: archiveadmin
----
-SilverStripe\Versioned\VersionedGridFieldItemRequest:
-  extensions:
-    - SilverStripe\VersionedAdmin\Extensions\ArchiveRestoreAction
----
 Name: pagesarchive
 Only:
   moduleexists: silverstripe/cms

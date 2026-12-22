@@ -3,7 +3,7 @@
 namespace SilverStripe\VersionedAdmin\Tests\Navigator;
 
 use SilverStripe\Admin\Navigator\SilverStripeNavigator;
-use SilverStripe\Admin\Navigator\SilverStripeNavigatorItem_Unversioned;
+use SilverStripe\Admin\Navigator\SilverStripeNavigatorItemUnversioned;
 use SilverStripe\ORM\FieldType\DBDatetime;
 use SilverStripe\Versioned\Versioned;
 use SilverStripe\VersionedAdmin\Navigator\SilverStripeNavigatorItem_ArchiveLink;
@@ -27,14 +27,12 @@ class SilverStripeNavigatorTest extends SapphireTest
         $record->publishRecursive();
         $navigator = new SilverStripeNavigator($record);
         $classes = array_map('get_class', $navigator->getItems()->toArray());
-
         // Has the live and staged links
         $this->assertContains(SilverStripeNavigatorItem_LiveLink::class, $classes);
         $this->assertContains(SilverStripeNavigatorItem_StageLink::class, $classes);
-
         // Does not have the other links
         $this->assertNotContains(SilverStripeNavigatorItem_ArchiveLink::class, $classes);
-        $this->assertNotContains(SilverStripeNavigatorItem_Unversioned::class, $classes);
+        $this->assertNotContains(SilverStripeNavigatorItemUnversioned::class, $classes);
     }
 
     public function testGetItemsStaged(): void
@@ -44,14 +42,12 @@ class SilverStripeNavigatorTest extends SapphireTest
         $record->write();
         $navigator = new SilverStripeNavigator($record);
         $classes = array_map('get_class', $navigator->getItems()->toArray());
-
         // Has the stage link
         $this->assertContains(SilverStripeNavigatorItem_StageLink::class, $classes);
-
         // Does not have the other links
         $this->assertNotContains(SilverStripeNavigatorItem_ArchiveLink::class, $classes);
         $this->assertNotContains(SilverStripeNavigatorItem_LiveLink::class, $classes);
-        $this->assertNotContains(SilverStripeNavigatorItem_Unversioned::class, $classes);
+        $this->assertNotContains(SilverStripeNavigatorItemUnversioned::class, $classes);
     }
 
     public function testGetItemsArchived(): void
@@ -62,10 +58,8 @@ class SilverStripeNavigatorTest extends SapphireTest
         $record->doArchive();
         $navigator = new SilverStripeNavigator($record);
         $classes = array_map('get_class', $navigator->getItems()->toArray());
-
         // Has the archived link
         $this->assertContains(SilverStripeNavigatorItem_ArchiveLink::class, $classes);
-
         // Does not have the other links
         $this->assertNotContains(SilverStripeNavigatorItem_LiveLink::class, $classes);
         $this->assertNotContains(SilverStripeNavigatorItem_StageLink::class, $classes);
@@ -79,18 +73,15 @@ class SilverStripeNavigatorTest extends SapphireTest
             $record->PreviewLinkTestProperty = 'some-value';
             $record->write();
             $record->publishRecursive();
-
             return $record;
         });
         DBDatetime::withFixedNow('2026-05-08 14:30:00', function () use ($record): void {
             $record->doArchive();
         });
-
         // ArchiveAdmin lists the version written by the archive, whose LastEdited is the moment of
         // archiving - a date the archive reading mode resolves back to that (unqueryable) version
         $archived = Versioned::getRemovedFromDraft(VersionedRecord::class)->byID($record->ID);
         $item = new SilverStripeNavigatorItem_ArchiveLink($archived);
-
         $this->assertStringContainsString('archiveDate=' . urlencode('2026-05-01 09:00:00'), $item->getLink());
         $this->assertStringNotContainsString(urlencode('2026-05-08 14:30:00'), $item->getLink());
     }
@@ -101,9 +92,7 @@ class SilverStripeNavigatorTest extends SapphireTest
         $record->PreviewLinkTestProperty = 'some-value';
         $record->write();
         $lastEdited = $record->LastEdited;
-
         $item = new SilverStripeNavigatorItem_ArchiveLink($record);
-
         $this->assertStringContainsString('archiveDate=' . urlencode($lastEdited), $item->getLink());
     }
 
@@ -114,10 +103,8 @@ class SilverStripeNavigatorTest extends SapphireTest
         $record->write();
         $navigator = new SilverStripeNavigator($record);
         $classes = array_map('get_class', $navigator->getItems()->toArray());
-
         // Has the unversioned link
-        $this->assertContains(SilverStripeNavigatorItem_Unversioned::class, $classes);
-
+        $this->assertContains(SilverStripeNavigatorItemUnversioned::class, $classes);
         // Does not have the other links
         $this->assertNotContains(SilverStripeNavigatorItem_ArchiveLink::class, $classes);
         $this->assertNotContains(SilverStripeNavigatorItem_LiveLink::class, $classes);
@@ -131,10 +118,8 @@ class SilverStripeNavigatorTest extends SapphireTest
         $record->write();
         $navigator = new SilverStripeNavigator($record);
         $classes = array_map('get_class', $navigator->getItems()->toArray());
-
         // Has the unversioned link
-        $this->assertContains(SilverStripeNavigatorItem_Unversioned::class, $classes);
-
+        $this->assertContains(SilverStripeNavigatorItemUnversioned::class, $classes);
         // Does not have the other links
         $this->assertNotContains(SilverStripeNavigatorItem_ArchiveLink::class, $classes);
         $this->assertNotContains(SilverStripeNavigatorItem_LiveLink::class, $classes);
@@ -149,16 +134,13 @@ class SilverStripeNavigatorTest extends SapphireTest
         $liveLinkItem = new SilverStripeNavigatorItem_LiveLink($record);
         $stagedLinkItem = new SilverStripeNavigatorItem_StageLink($record);
         $archivedLinkItem = new SilverStripeNavigatorItem_ArchiveLink($record);
-        $unversionedLinkItem = new SilverStripeNavigatorItem_Unversioned($record);
-
+        $unversionedLinkItem = new SilverStripeNavigatorItemUnversioned($record);
         // Cannot view staged and live links when there's no preview link
         $this->assertFalse($liveLinkItem->canView());
         $this->assertFalse($stagedLinkItem->canView());
-
         $record->PreviewLinkTestProperty = 'some-value';
         $record->write();
         $record->publishRecursive();
-
         // Can view staged and live links
         $this->assertTrue($liveLinkItem->canView());
         $this->assertTrue($stagedLinkItem->canView());
@@ -174,13 +156,10 @@ class SilverStripeNavigatorTest extends SapphireTest
         $liveLinkItem = new SilverStripeNavigatorItem_LiveLink($record);
         $stagedLinkItem = new SilverStripeNavigatorItem_StageLink($record);
         $archivedLinkItem = new SilverStripeNavigatorItem_ArchiveLink($record);
-        $unversionedLinkItem = new SilverStripeNavigatorItem_Unversioned($record);
-
+        $unversionedLinkItem = new SilverStripeNavigatorItemUnversioned($record);
         // Cannot view staged link when there's no preview link
         $this->assertFalse($stagedLinkItem->canView());
-
         $record->PreviewLinkTestProperty = 'some-value';
-
         // Can view staged link
         $this->assertTrue($stagedLinkItem->canView());
         // Cannot view the other links
@@ -197,13 +176,10 @@ class SilverStripeNavigatorTest extends SapphireTest
         $liveLinkItem = new SilverStripeNavigatorItem_LiveLink($record);
         $stagedLinkItem = new SilverStripeNavigatorItem_StageLink($record);
         $archivedLinkItem = new SilverStripeNavigatorItem_ArchiveLink($record);
-        $unversionedLinkItem = new SilverStripeNavigatorItem_Unversioned($record);
-
+        $unversionedLinkItem = new SilverStripeNavigatorItemUnversioned($record);
         // Cannot view archived link when there's no preview link
         $this->assertFalse($archivedLinkItem->canView());
-
         $record->PreviewLinkTestProperty = 'some-value';
-
         // Can view archived link
         $this->assertTrue($archivedLinkItem->canView());
         // Cannot view the other links
@@ -219,13 +195,10 @@ class SilverStripeNavigatorTest extends SapphireTest
         $liveLinkItem = new SilverStripeNavigatorItem_LiveLink($record);
         $stagedLinkItem = new SilverStripeNavigatorItem_StageLink($record);
         $archivedLinkItem = new SilverStripeNavigatorItem_ArchiveLink($record);
-        $unversionedLinkItem = new SilverStripeNavigatorItem_Unversioned($record);
-
+        $unversionedLinkItem = new SilverStripeNavigatorItemUnversioned($record);
         // Cannot view unversioned link when there's no preview link
         $this->assertFalse($unversionedLinkItem->canView());
-
         $record->previewLinkTestProperty = 'some-value';
-
         // Can view unversioned link
         $this->assertTrue($unversionedLinkItem->canView());
         // Cannot view the other links
@@ -241,13 +214,10 @@ class SilverStripeNavigatorTest extends SapphireTest
         $liveLinkItem = new SilverStripeNavigatorItem_LiveLink($record);
         $stagedLinkItem = new SilverStripeNavigatorItem_StageLink($record);
         $archivedLinkItem = new SilverStripeNavigatorItem_ArchiveLink($record);
-        $unversionedLinkItem = new SilverStripeNavigatorItem_Unversioned($record);
-
+        $unversionedLinkItem = new SilverStripeNavigatorItemUnversioned($record);
         // Cannot view unversioned link when there's no preview link
         $this->assertFalse($unversionedLinkItem->canView());
-
         $record->previewLinkTestProperty = 'some-value';
-
         // Can view unversioned link
         $this->assertTrue($unversionedLinkItem->canView());
         // Cannot view the other links

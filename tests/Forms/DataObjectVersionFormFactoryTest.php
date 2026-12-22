@@ -3,11 +3,11 @@
 namespace SilverStripe\VersionedAdmin\Tests\Forms;
 
 use InvalidArgumentException;
+use SilverStripe\Control\Controller;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Dev\SapphireTest;
 use SilverStripe\Forms\ReadonlyField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\VersionedAdmin\Controllers\HistoryViewerController;
 use SilverStripe\VersionedAdmin\Forms\DataObjectVersionFormFactory;
 use SilverStripe\VersionedAdmin\Tests\Forms\DataObjectVersionFormFactoryTest\ObjectWithFields;
 
@@ -25,7 +25,7 @@ class DataObjectVersionFormFactoryTest extends SapphireTest
     protected $factory;
 
     /**
-     * @var HistoryViewerController
+     * @var Controller
      */
     protected $controller;
 
@@ -34,7 +34,7 @@ class DataObjectVersionFormFactoryTest extends SapphireTest
         parent::setUp();
 
         $this->factory = new DataObjectVersionFormFactory();
-        $this->controller = new HistoryViewerController();
+        $this->controller = new Controller();
     }
 
     public function testGetFormType()
@@ -46,13 +46,10 @@ class DataObjectVersionFormFactoryTest extends SapphireTest
     public function testIsReadonlyFormType()
     {
         $this->assertFalse(
-            $this->factory->isReadonlyFormType(['Type' => 'custom']),
-            'Custom, or non default form types are not registered automatically as readonly form types'
+            $this->factory->isReadonlyFormType(['Type' => 'custom'])
         );
-
         $this->assertTrue(
-            $this->factory->isReadonlyFormType([]),
-            'Default "history" form type is registered as a readonly form type'
+            $this->factory->isReadonlyFormType([])
         );
     }
 
@@ -101,8 +98,7 @@ class DataObjectVersionFormFactoryTest extends SapphireTest
         $form = $this->factory->getForm($this->controller, 'some_form', $context);
         $this->assertInstanceOf(
             ReadonlyField::class,
-            $form->Fields()->fieldByName('Root.Main.Title'),
-            'FieldList has readonly transformation performed'
+            $form->Fields()->fieldByName('Root.Main.Title')
         );
     }
 
@@ -111,7 +107,6 @@ class DataObjectVersionFormFactoryTest extends SapphireTest
         if (!class_exists(SiteTree::class)) {
             $this->markTestSkipped('This test requires the cms module to be installed.');
         }
-
         $record = new SiteTree();
         $record->write();
         $context = [
@@ -121,8 +116,7 @@ class DataObjectVersionFormFactoryTest extends SapphireTest
         $field = $form->Fields()->dataFieldByName('MetaDescription');
         $this->assertInstanceOf(
             ReadonlyField::class,
-            $field,
-            'FieldList has readonly transformation performed'
+            $field
         );
         $this->assertEmpty($field->RightTitle());
     }
