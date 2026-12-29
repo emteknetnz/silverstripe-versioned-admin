@@ -305,4 +305,23 @@ class VersionsTest extends PageApiTestCase
         $response = $this->send('GET', $url, null, 'form-schema');
         $this->assertSingleError(404, 'not_found', $response);
     }
+
+    public function testAVersionFormServesNoActions(): void
+    {
+        $page = $this->createPage('First');
+        $this->writeTitles($page, 2);
+        [$newer, $older] = array_column($this->versionRows($page), 'Version');
+        $this->actAs('administrator');
+        foreach (["/versions/$older", "/versions/$newer?compareTo=$older"] as $suffix) {
+            $response = $this->apiRequest(
+                'GET',
+                $this->pageUrl($page, $suffix),
+                'form-schema',
+                null,
+                ['X-Formschema-Request' => 'schema']
+            );
+            $this->assertStatus(200, $response);
+            $this->assertSame([], $this->decode($response)['schema']['actions']);
+        }
+    }
 }
