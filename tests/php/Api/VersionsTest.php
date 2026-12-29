@@ -48,9 +48,14 @@ class VersionsTest extends PageApiTestCase
 
     private function titleEntry(array $answer): array
     {
+        return $this->stateEntry($answer, 'Title');
+    }
+
+    private function stateEntry(array $answer, string $name): array
+    {
         $entries = array_values(array_filter(
             $answer['state']['fields'],
-            fn (array $entry) => $entry['name'] === 'Title' && !str_ends_with($entry['id'], '_Group')
+            fn (array $entry) => $entry['name'] === $name && !str_ends_with($entry['id'], '_Group')
         ));
         $this->assertCount(1, $entries);
         return $entries[0];
@@ -323,5 +328,30 @@ class VersionsTest extends PageApiTestCase
             $this->assertStatus(200, $response);
             $this->assertSame([], $this->decode($response)['schema']['actions']);
         }
+    }
+
+    public function testAVersionFormServesTheContentAsHtml(): void
+    {
+        $page = $this->createPage('Versioned', 0, \Page::class, ['Content' => '<p>Something</p>']);
+        $this->actAs('administrator');
+        $response = $this->send('GET', $this->pageUrl($page, '/versions/1'), null, 'form-schema');
+        $this->assertStatus(200, $response);
+        $entry = $this->stateEntry($this->decode($response), 'Content');
+        $this->assertSame(['html' => '<p>Something</p>'], $entry['value']);
+    }
+
+    public function testACompareToVersionFormServesTheDiffOfTheContentNotEscaped(): void
+    {
+        $page = $this->createPage('Versioned', 0, \Page::class, ['Content' => 'Something']);
+        $page->Content = 'Something <strong>bold</strong>';
+        $page->write();
+        $this->actAs('administrator');
+        $response = $this->send('GET', $this->pageUrl($page, '/versions/2?compareTo=1'), null, 'form-schema');
+        $this->assertStatus(200, $response);
+        $value = $this->stateEntry($this->decode($response), 'Content')['value'];
+        $this->assertSame(['html'], array_keys($value));
+        $this->assertStringContainsString('<ins>', $value['html']);
+        $this->assertStringContainsString('<strong>', $value['html']);
+        $this->assertStringNotContainsString('&lt;strong', $value['html']);
     }
 }
